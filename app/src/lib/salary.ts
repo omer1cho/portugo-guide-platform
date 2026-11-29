@@ -582,6 +582,8 @@ export function calculateMonthlySalary(
   let training = 0;
   let training_lead = 0;
   let external = 0;
+  // ניכויים (external עם סכום שלילי, למשל ביטול אשל) יורדים גם מסכום הקבלה
+  let external_deductions = 0;
   for (const a of activities) {
     if (a.activity_type === 'eshel') {
       eshelDays.add(a.activity_date);
@@ -601,7 +603,10 @@ export function calculateMonthlySalary(
       // הכשרה שהמדריך הבכיר העביר על סיור יום מלא = יום מלא → אשל
       if (isFullDayPrivate(a.notes || '')) eshelDays.add(a.activity_date);
     }
-    else if (a.activity_type === 'external') external += a.amount || 0;
+    else if (a.activity_type === 'external') {
+      external += a.amount || 0;
+      if ((a.amount || 0) < 0) external_deductions += a.amount || 0;
+    }
   }
 
   // יום עם 2+ פריטי עבודה (סיורים + פעילויות) = יום מלא → אשל
@@ -679,7 +684,8 @@ export function calculateMonthlySalary(
     training +
     training_lead +
     travel +
-    management;
+    management +
+    external_deductions; // ניכוי (סכום שלילי) מקטין גם את הקבלה
 
   const vat_amount = guide?.has_vat ? receipt_amount * 0.23 : 0;
   const receipt_with_vat = receipt_amount + vat_amount;
