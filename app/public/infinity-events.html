@@ -1,0 +1,2937 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>פורטוגו · הצעה אישית ל-Infinity Events</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+  :root {
+    --forest: #0a3d22;
+    --green-deep: #0d6e34;
+    --green-dark: #0d6e34;
+    --green: #0d8c3e;
+    --green-mute: #5aa878;
+    --green-soft: #eef6f0;
+    --green-soft-2: #f3f8f4;
+    --terra: #c4602f;
+    --terra-mute: #9c6b4c;
+    --gold: #bfa14f;
+    --red: #9c6b4c;
+    --red-soft: #f4eee2;
+    --yellow: #bfa14f;
+    --yellow-soft: #f3ecd9;
+    --bg: #faf6ee;
+    --surface: #fffdf8;
+    --band: #f0e9da;
+    --ink: #23281f;
+    --ink-soft: #5b5f54;
+    --ink-mute: #8a8d82;
+    --border: #e3ddcf;
+    --serif: 'Assistant', -apple-system, sans-serif;
+    --shadow: 0 2px 12px rgba(35,40,31,0.05);
+    --shadow-hover: 0 8px 26px rgba(35,40,31,0.10);
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; direction: rtl; }
+  body {
+    font-family: 'Assistant', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-weight: 400;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    font-size: 18px;
+  }
+
+  /* gentle reveal */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in-view { opacity: 1; transform: none; }
+
+  /* ===== Header ===== */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 32px;
+  }
+  .header-inner {
+    max-width: 1180px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo-wrap { display: flex; align-items: center; gap: 12px; }
+  .logo-wrap img { height: 42px; width: auto; }
+  .logo-tag {
+    font-size: 13px; color: var(--ink-mute); font-weight: 500;
+  }
+
+  /* ===== Hero ===== */
+  .hero { background: var(--bg); padding: 28px clamp(16px, 4vw, 40px) 36px; }
+  .hero-frame {
+    max-width: 1100px; margin: 0 auto;
+    border: 1px solid var(--gold); padding: 14px;
+  }
+  .hero-photo {
+    height: 360px;
+    background:
+      linear-gradient(180deg, rgba(8,30,18,0.04), rgba(8,30,18,0.12)),
+      url('/hero-quote-main.jpg') center 42%/cover no-repeat;
+  }
+  .hero-plate {
+    position: relative; z-index: 2;
+    max-width: 680px; margin: -64px auto 0;
+    background: var(--surface); border: 1px solid var(--gold);
+    padding: 28px 32px; text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .hero-greet {
+    font-weight: 800; line-height: 1.12;
+    font-size: clamp(28px, 4vw, 42px); color: var(--forest);
+  }
+  .hero-tagline {
+    font-size: clamp(16px, 2.2vw, 19px); font-weight: 600;
+    color: var(--terra); margin-top: 10px; letter-spacing: .01em;
+  }
+  .hero-meta { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .hero-stat {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--band); border: 1px solid var(--border); border-radius: 100px;
+    padding: 8px 16px; font-size: 14px; color: var(--ink-soft);
+  }
+  .hero-stat b { color: var(--green-deep); font-weight: 700; }
+
+  /* ===== Main layout ===== */
+  main { max-width: 920px; margin: 0 auto; padding: 0 32px; }
+
+  /* ===== Table of contents ===== */
+  .toc {
+    padding: 36px 0 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .toc-head {
+    font-size: clamp(21px, 3.2vw, 27px); font-weight: 800;
+    color: var(--forest); text-align: center;
+    margin-bottom: 20px;
+  }
+  .toc-list {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; gap: 10px;
+  }
+  .toc-list a {
+    display: flex; align-items: center; gap: 14px;
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+  .toc-list a:hover {
+    border-color: var(--green);
+    box-shadow: 0 4px 14px rgba(35,40,31,0.06);
+    transform: translateY(-1px);
+  }
+  .toc-num {
+    flex-shrink: 0;
+    width: 32px; height: 32px;
+    display: grid; place-items: center;
+    background: var(--green-soft); color: var(--green-dark);
+    border-radius: 50%;
+    font-size: 16px; font-weight: 700;
+  }
+  .toc-text { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .toc-title { font-size: 17px; font-weight: 700; color: var(--forest); }
+  .toc-sub { font-size: 13px; color: var(--ink-soft); line-height: 1.55; }
+  .toc-sub b { color: var(--green-deep); font-weight: 700; }
+  .toc-arrow {
+    flex-shrink: 0; color: var(--gold);
+    font-size: 20px; font-weight: 700;
+    transition: transform 0.2s;
+  }
+  .toc-list a:hover .toc-arrow { transform: translateX(-4px); }
+
+  /* ===== City frame ===== */
+  .city-frame {
+    margin: 64px 0;
+    scroll-margin-top: 80px;
+  }
+  .city-head {
+    margin-bottom: 36px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 16px;
+    position: relative;
+  }
+  .city-head::after {
+    content: '';
+    position: absolute; bottom: -1px; inset-inline-start: 0;
+    width: 64px; height: 3px;
+    background: var(--gold); border-radius: 3px;
+  }
+  .city-head h2 {
+    font-family: var(--serif);
+    font-size: clamp(34px, 6vw, 46px); font-weight: 700;
+    color: var(--forest);
+    line-height: 1.1;
+  }
+
+  /* ===== Subsection ===== */
+  .subsection {
+    margin-top: 48px;
+    scroll-margin-top: 80px;
+  }
+  .sub-head {
+    margin-bottom: 28px;
+  }
+  .sub-head h3 {
+    font-family: var(--serif);
+    font-size: 26px; font-weight: 700;
+    color: var(--forest); margin-bottom: 8px;
+  }
+  .sub-desc {
+    font-size: 16px; color: var(--ink-soft);
+    line-height: 1.6; margin-bottom: 14px;
+    max-width: 620px;
+  }
+  .sub-legend {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    font-size: 14px; color: var(--ink-soft);
+  }
+  .legend-item {
+    background: var(--green-soft);
+    color: var(--green-dark);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+  }
+  .legend-item:hover {
+    background: var(--green);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+  .legend-item.legend-combo {
+    background: rgba(191,161,79,0.16);
+    color: #8a6d1f;
+  }
+  .legend-item.legend-combo:hover {
+    background: var(--gold);
+    color: #fff;
+  }
+  .card[data-tour] { scroll-margin-top: 24px; }
+
+  /* ===== Tour card ===== */
+  .cards { display: grid; gap: 56px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  /* banner on top: fixed height for every tour, decoupled from text length */
+  .card-top {
+    display: block;
+  }
+  .card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+  .card.selected {
+    box-shadow: 0 0 0 2px var(--green), 0 8px 26px rgba(13,140,62,0.12);
+  }
+
+  .card-img-wrap {
+    position: relative;
+    overflow: hidden;
+    background: var(--band);
+    width: 100%;
+    height: 320px;
+  }
+  .card-img-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.5s;
+  }
+  .card:hover .card-img-wrap img { transform: scale(1.02); }
+
+  .card-intro {
+    padding: 36px 36px 0;
+    display: flex; flex-direction: column;
+  }
+  .card-bottom {
+    padding: 6px 36px 34px;
+  }
+
+  .card-title {
+    font-family: var(--serif);
+    font-size: 27px; font-weight: 700;
+    color: var(--forest);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .card-tagline {
+    font-size: 17px; font-weight: 600;
+    color: var(--green-deep);
+    margin-bottom: 22px;
+  }
+
+  .card-description {
+    font-size: 18px; color: var(--ink);
+    line-height: 1.75;
+    margin-bottom: 22px;
+  }
+  .card-description p { margin-bottom: 12px; }
+  .card-description p:last-child { margin-bottom: 0; }
+  .card-description strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .card-description ol.desc-list {
+    margin: 6px 0 14px; padding-inline-start: 24px;
+  }
+  .card-description ol.desc-list li { margin-bottom: 9px; line-height: 1.7; }
+  .card-description ol.desc-list li::marker { color: var(--green); font-weight: 700; }
+  .card-description b { color: var(--forest); font-weight: 700; }
+  .card-description .hl { color: var(--terra); font-weight: 600; }
+  .card-description .desc-note { margin-top: 16px; }
+  .card-description .desc-note .note-label { display: block; font-weight: 700; color: var(--forest); margin-bottom: 4px; }
+  .card-description .desc-note ul { list-style: disc; margin: 0; padding-inline-start: 22px; }
+  .card-description .desc-note ul li { margin-bottom: 6px; line-height: 1.6; }
+
+  /* Meta strip */
+  .card-meta-strip {
+    background: var(--band);
+    border-radius: 12px;
+    padding: 16px 24px;
+    margin-bottom: 22px;
+    display: flex; gap: 14px 32px;
+    align-items: center; justify-content: flex-start;
+    font-size: 15px;
+    color: var(--ink-soft);
+    flex-wrap: wrap;
+  }
+  .meta-item {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .meta-item strong {
+    color: var(--ink); font-weight: 600;
+  }
+  .meta-icon {
+    width: 18px; height: 18px;
+    color: var(--green-dark);
+    flex-shrink: 0;
+  }
+
+  /* Map link */
+  .map-link {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline dashed var(--gold);
+    text-underline-offset: 4px;
+    white-space: nowrap;
+    transition: color 0.2s, text-decoration-color 0.2s;
+  }
+  .map-link:hover {
+    color: var(--green-deep);
+    text-decoration-color: var(--green-deep);
+  }
+  .map-link::after {
+    content: ' ↗';
+    font-size: 0.9em;
+    color: var(--gold);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Price - one quiet grouped line, never split to opposite edges */
+  .price-box {
+    margin-bottom: 22px;
+    display: flex; flex-direction: column;
+    align-items: flex-start; gap: 6px;
+  }
+  .price-amount-wrap {
+    display: inline-flex; align-items: baseline; gap: 8px;
+  }
+  .price-amount {
+    font-size: 34px; font-weight: 700; color: var(--terra);
+    line-height: 1.1;
+  }
+  .price-unit {
+    font-size: 18px; color: var(--ink-soft);
+    font-weight: 600;
+  }
+  .price-detail {
+    font-size: 15px; color: var(--ink-soft);
+  }
+  .price-detail strong {
+    color: var(--ink); font-weight: 700;
+  }
+
+  /* Group price receipt (when the quote includes children) */
+  .price-family { margin-bottom: 22px; }
+  .price-family-cap {
+    font-size: 13px; color: var(--ink-mute); font-weight: 600; margin-bottom: 12px;
+  }
+  .pf-row {
+    padding: 9px 0; border-bottom: 1px solid var(--band);
+  }
+  .pf-row:last-of-type { border-bottom: none; }
+  .pf-amt { font-size: 20px; font-weight: 700; color: var(--terra); }
+  .pf-unit { font-size: 15px; font-weight: 400; color: var(--ink-soft); }
+  .pf-free { font-size: 17px; font-weight: 700; color: var(--green-deep); }
+  .pf-total {
+    display: flex; flex-direction: row-reverse; justify-content: flex-end;
+    gap: 8px; align-items: baseline;
+    margin-top: 14px; padding-top: 16px; border-top: 2px solid var(--border);
+  }
+  .pf-total-label { font-size: 17px; font-weight: 700; color: var(--ink); }
+  .pf-total-amt { font-size: 24px; font-weight: 800; color: var(--ink); line-height: 1; }
+
+  /* Price range (two scenarios side by side, e.g. "10 or 16 participants") */
+  .price-range { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 22px; }
+  .price-range-col {
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 16px; background: var(--bg);
+  }
+  .price-range-head {
+    font-size: 14px; font-weight: 700; color: var(--ink);
+    text-align: center; padding-bottom: 10px; margin-bottom: 4px;
+    border-bottom: 1px solid var(--band);
+  }
+  .price-range-head b { color: var(--terra); }
+  .price-range-head .price-range-sub { display: block; font-size: 12px; font-weight: 400; color: var(--ink-mute); margin-top: 3px; }
+  .price-range-col .pf-row { border-bottom: none; padding: 8px 0 2px; text-align: center; }
+  .price-range-col .pf-total { margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--band); justify-content: center; }
+
+  /* Simple includes */
+  .price-includes-simple {
+    background: var(--green-soft);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 22px;
+    line-height: 1.6;
+  }
+  .price-includes-simple .included-label {
+    color: var(--green-dark); font-weight: 700;
+  }
+  .price-includes-simple .excluded-label {
+    color: var(--terra-mute); font-weight: 700;
+  }
+
+  /* Full coverage */
+  .price-coverage {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    margin-bottom: 22px;
+  }
+  .coverage-block {
+    border-radius: 12px;
+    padding: 16px 18px;
+    font-size: 15px;
+  }
+  .coverage-block.included {
+    background: rgba(90,168,120,0.10);
+    border: 1px solid #cfe3d4;
+  }
+  .coverage-block.excluded {
+    background: var(--band);
+    border: 1px solid var(--border);
+  }
+  .coverage-label {
+    font-size: 15px; font-weight: 700;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .coverage-block.included .coverage-label { color: var(--green-deep); }
+  .coverage-block.excluded .coverage-label { color: var(--terra-mute); }
+  .coverage-list { list-style: none; padding: 0; margin: 0; }
+  .coverage-list li {
+    padding: 4px 0;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  /* רשימה עם 2+ פריטים מקבלת עיגולים בצד */
+  .coverage-list li:first-child:nth-last-child(n+2),
+  .coverage-list li:first-child:nth-last-child(n+2) ~ li {
+    list-style: disc outside;
+    margin-inline-start: 18px;
+    padding-inline-start: 2px;
+  }
+  .coverage-block.included .coverage-list li::marker { color: var(--green-mute); }
+  .coverage-block.excluded .coverage-list li::marker { color: var(--terra-mute); }
+
+  /* Version chooser (e.g. culinary morning/afternoon) */
+  .opt-choose-lead { font-size: 15px; color: var(--ink-soft); margin-bottom: 14px; }
+  .opt-versions { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .opt-pick { display: flex; flex-direction: column; }
+  .opt-pick .opt-title { font-size: 16px; font-weight: 700; color: var(--forest); margin-bottom: 10px; }
+  .opt-pick.combo-version { border: 2px solid transparent; border-radius: 14px; padding: 8px; }
+  .opt-pick.combo-version.selected { border-color: var(--green); }
+  .combo-flip-note {
+    background: var(--green-soft);
+    border-radius: 10px;
+    padding: 11px 15px;
+    margin-bottom: 16px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+  .opt-choose-lead.opt-choose-center { text-align: center; font-weight: 700; color: var(--ink); font-size: 17px; margin-top: 22px; margin-bottom: 16px; }
+  .combo-single-action { margin-top: 14px; }
+  .combo-single-action .interest-btn { width: 100%; }
+  .combo-price-shared { margin-top: 16px; text-align: center; }
+  .combo-price-shared .amt { display: block; font-weight: 800; color: var(--terra); font-size: 22px; margin-bottom: 3px; }
+  .combo-price-shared .price-sub { font-size: 14px; color: var(--ink-soft); }
+  .combo-price-shared strong { color: var(--ink); font-weight: 700; }
+
+  /* Action: button + date */
+  .card-action {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+  .interest-btn {
+    width: 100%;
+    background: white;
+    color: var(--green-dark);
+    border: 2px solid var(--green);
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-size: 16px; font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .interest-btn:hover {
+    background: var(--green-soft);
+    transform: translateY(-1px);
+  }
+  .interest-btn.selected {
+    background: var(--green); color: white;
+  }
+  .interest-btn .check-icon {
+    width: 22px; height: 22px;
+    border: 2px solid currentColor;
+    border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    font-size: 14px; font-weight: 900;
+  }
+  .interest-btn.selected .check-icon {
+    background: #fffdf8; color: var(--terra);
+    border-color: #fffdf8;
+  }
+  .interest-btn.selected .check-icon::after { content: '✓'; }
+
+  .date-wrap {
+    margin-top: 14px;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, margin-top 0.4s ease;
+  }
+  .card.selected .date-wrap, .combo-card.selected .date-wrap, .opt-pick.selected .date-wrap {
+    max-height: 700px;
+  }
+  .shuttle-opt { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .shuttle-check { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 15px; color: var(--ink); line-height: 1.5; }
+  .shuttle-check input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--green); flex-shrink: 0; }
+  .shuttle-count { margin-top: 10px; display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink-soft); }
+  .shuttle-count input { width: 90px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 15px; }
+  .date-input-wrap {
+    background: var(--green-soft);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .date-input-label {
+    font-size: 13px; font-weight: 600;
+    color: var(--green-dark);
+    margin-bottom: 10px;
+  }
+  .date-input-row { position: relative; }
+  /* the real date field, made fully transparent and laid over the visible face
+     so the native calendar opens on click but its locale-format text never shows */
+  .date-input {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    margin: 0; padding: 0; border: 0;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+  }
+  /* the visible field we draw ourselves, always dd/mm/yyyy */
+  .date-input-row .date-face {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1.5px solid var(--green);
+    background: white;
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 15px;
+    color: var(--ink);
+    transition: all 0.2s;
+  }
+  .date-input:focus + .date-face {
+    border-color: var(--green-dark);
+    box-shadow: 0 0 0 3px rgba(13,140,62,0.15);
+  }
+  .date-input-row .date-face.filled {
+    border-color: var(--green-dark);
+    background: #f6fdf8;
+  }
+  .date-display { color: var(--ink); }
+  .date-display.empty { color: var(--ink-mute); }
+  .date-cal-icon {
+    margin-inline-start: auto;
+    font-size: 16px;
+    line-height: 1;
+    opacity: 0.75;
+  }
+  .date-input-check { display: none; }
+  .date-note {
+    font-size: 12px; color: var(--ink-soft);
+    display: flex; align-items: flex-start; gap: 6px;
+    line-height: 1.5;
+    margin-top: 10px;
+  }
+  .date-note::before {
+    content: 'ⓘ';
+    color: var(--green-dark); font-weight: 700;
+    flex-shrink: 0;
+  }
+  .date-saved-msg {
+    display: none;
+    background: white;
+    border: 1px solid var(--green);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--green-dark);
+    font-weight: 600;
+    align-items: center; gap: 8px;
+  }
+  .date-saved-msg.show { display: flex; }
+  .date-saved-msg::before {
+    content: '✓';
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  /* ===== Combos block ===== */
+  .combos-divider {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 44px 0;
+  }
+  .combos-block {
+    margin-top: 0;
+    scroll-margin-top: 24px;
+    background: var(--band);
+    border-radius: var(--radius);
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-inline-start: 4px solid var(--gold);
+  }
+  .combos-head {
+    font-family: var(--serif);
+    font-size: 24px; font-weight: 700; color: var(--forest);
+    margin-bottom: 8px;
+  }
+  .combos-sub {
+    font-size: 15px; color: var(--ink-soft);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .combos-list { display: grid; gap: 16px; }
+  .combo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+  .combo-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+  .combo-card.selected {
+    box-shadow: 0 0 0 2px var(--green);
+  }
+  .combo-header { margin-bottom: 16px; }
+  .combo-title {
+    font-family: var(--serif);
+    font-size: 21px; font-weight: 700; color: var(--forest);
+    margin-bottom: 6px;
+  }
+  .combo-duration {
+    font-size: 13px; color: var(--ink-soft);
+  }
+  .combo-note {
+    font-size: 13.5px; color: var(--terra-mute);
+    margin-bottom: 14px; line-height: 1.5;
+  }
+
+  /* Combo day plan - meeting points + break */
+  .combo-plan {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    font-size: 15px;
+  }
+  .combo-plan-step {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 6px 0;
+  }
+  .combo-plan-step .step-num {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    font-weight: 800;
+    font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .combo-plan-step.break .step-num {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+  .combo-plan-step .step-content {
+    flex: 1; line-height: 1.5;
+  }
+  .combo-plan-step .step-label {
+    font-weight: 600; color: var(--ink);
+    display: block; margin-bottom: 2px;
+  }
+  .combo-plan-step .step-detail {
+    color: var(--ink-soft); font-size: 13px;
+  }
+
+  .combo-bottom {
+    display: flex; align-items: center; gap: 16px;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    flex-wrap: wrap;
+  }
+  .combo-price-inline {
+    display: flex; flex-direction: column;
+    flex: 1; min-width: 160px;
+  }
+  .combo-price-main {
+    font-size: 22px; font-weight: 700; color: var(--terra);
+    line-height: 1.1;
+  }
+  .combo-price-detail {
+    font-size: 12px; color: var(--ink-soft);
+    margin-top: 4px;
+  }
+  .combo-price-detail strong {
+    color: var(--ink); font-weight: 700;
+  }
+  .combo-btn-wrap { flex: 1; min-width: 180px; }
+  .combo-card .interest-btn {
+    padding: 11px 18px;
+    font-size: 14px;
+  }
+
+  /* ===== Terms section ===== */
+  .terms {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 40px;
+    margin-top: 48px;
+    box-shadow: var(--shadow);
+  }
+  .terms h3 {
+    font-family: var(--serif);
+    font-size: 24px; font-weight: 700; color: var(--forest);
+    margin-bottom: 24px;
+  }
+  .terms-section { margin-bottom: 22px; }
+  .terms-section:last-child { margin-bottom: 0; }
+  .terms-section h4 {
+    font-size: 16px; font-weight: 700;
+    color: var(--green-dark);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .terms-section p {
+    font-size: 14px; color: var(--ink-soft);
+    margin-bottom: 8px;
+    line-height: 1.7;
+  }
+  .terms-section ul { list-style: none; padding: 0; margin: 0; }
+  .terms-section li {
+    font-size: 14px; color: var(--ink-soft);
+    padding-block: 6px;
+    padding-inline-start: 22px;
+    position: relative;
+    line-height: 1.65;
+  }
+  .terms-section li::before {
+    content: '•';
+    position: absolute; inset-inline-start: 4px; top: 6px;
+    color: var(--green-dark);
+    font-weight: 700;
+  }
+  .terms-section .note {
+    font-size: 13px;
+    color: var(--ink-mute);
+    margin-inline-start: 20px;
+    margin-top: 6px;
+    font-style: italic;
+    line-height: 1.6;
+  }
+  .terms-intro { font-size: 14px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 24px; }
+  .terms-section .terms-sub { font-size: 14px; font-weight: 700; color: var(--forest); margin: 14px 0 6px; }
+
+  /* ===== Moments strip ===== */
+  .moments { margin-top: 56px; }
+  .moments h3 {
+    font-family: var(--serif);
+    font-size: 26px; font-weight: 700; color: var(--forest);
+    text-align: center; margin-bottom: 6px;
+  }
+  .moments .moments-sub { text-align: center; color: var(--ink-soft); font-size: 15px; margin-bottom: 24px; }
+  .moments-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .moments-grid img {
+    width: 100%; height: 240px; object-fit: cover;
+    border-radius: 14px; border: 1px solid var(--border); display: block;
+  }
+  /* רצועת תמונה בודדת בין אזורי הסיורים */
+  /* רצועת תמונה בסגנון "תמונה אישית" (מסגרת לבנה + צל), מציגה את התמונה במלואה */
+  .tour-photo {
+    max-width: 580px; margin: 52px auto 0;
+    background: #fff; padding: 12px 12px 16px;
+    border-radius: 8px; border: 1px solid var(--border);
+    box-shadow: 0 10px 28px rgba(35,40,31,0.14);
+  }
+  .tour-photo img {
+    width: 100%; height: auto; display: block;
+    border-radius: 4px;
+  }
+
+  /* ===== Form ===== */
+  .form-wrap {
+    background: linear-gradient(135deg, var(--green-deep) 0%, var(--forest) 100%);
+    color: #fffdf8;
+    border-radius: var(--radius);
+    padding: 48px;
+    margin-top: 48px;
+    box-shadow: 0 8px 32px rgba(10,61,34,0.22);
+  }
+  .form-wrap h2 {
+    font-family: var(--serif);
+    font-size: 30px; font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .form-wrap .lead {
+    font-size: 16px; opacity: 0.92;
+    margin-bottom: 32px;
+  }
+  .form-section { margin-bottom: 26px; }
+  .form-section-label {
+    font-size: 15px; font-weight: 600;
+    margin-bottom: 14px; opacity: 0.95;
+  }
+
+  /* ===== Selected summary (dynamic) ===== */
+  .selected-summary {
+    background: rgba(255,255,255,0.10);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 28px;
+  }
+  .summary-header {
+    font-size: 15px; font-weight: 700;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .summary-count {
+    background: white;
+    color: var(--green-dark);
+    border-radius: 100px;
+    padding: 3px 12px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .summary-empty {
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    opacity: 0.85;
+    line-height: 1.6;
+  }
+  .summary-empty a {
+    color: white;
+    font-weight: 700;
+    text-decoration: underline;
+    display: inline-block;
+    margin-top: 8px;
+  }
+  .summary-list {
+    display: grid; gap: 10px;
+  }
+  .summary-item {
+    background: white;
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: flex; align-items: center; gap: 12px;
+    flex-wrap: wrap;
+  }
+  .summary-item-name {
+    flex: 1; min-width: 150px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .summary-item-extra { display: block; font-size: 13px; color: var(--terra-mute); font-weight: 500; margin-top: 3px; }
+  .summary-item-date {
+    font-size: 13px;
+    color: var(--green-dark);
+    font-weight: 600;
+    background: var(--green-soft);
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+  .summary-item-date.empty {
+    color: var(--ink-mute);
+    background: #f0f0f0;
+    font-weight: 500;
+    font-style: italic;
+  }
+  .summary-item-remove {
+    background: none;
+    border: 1px solid #ddd;
+    color: var(--ink-mute);
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .summary-item-remove:hover {
+    background: var(--red-soft);
+    border-color: var(--red);
+    color: var(--red);
+  }
+  .summary-date-field { position: relative; display: inline-flex; min-width: 165px; }
+  .summary-item-date-input {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    margin: 0; padding: 0; border: 0;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+  }
+  .summary-date-field .date-face {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    background: var(--band);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 7px 14px;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .summary-item-date-input:focus + .date-face {
+    border-color: var(--green);
+    background: #fff;
+  }
+  .summary-item-date-input:focus {
+    outline: none;
+    border-color: var(--green);
+    background: #fff;
+  }
+  .summary-add {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.18);
+  }
+  .summary-add-label {
+    font-size: 14px; font-weight: 600;
+    margin-bottom: 12px;
+    opacity: 0.92;
+  }
+  .summary-add-chips {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .summary-add-chip {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.30);
+    color: #fff;
+    border-radius: 100px;
+    padding: 9px 15px;
+    font-size: 14px; font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .summary-add-chip:hover {
+    background: #fff;
+    color: var(--green-dark);
+    transform: translateY(-1px);
+  }
+  .add-city-group { margin-bottom: 14px; }
+  .add-city-group:last-child { margin-bottom: 0; }
+  .add-city-label { font-size: 13px; font-weight: 700; opacity: 0.85; margin-bottom: 8px; }
+  .add-city-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .summary-add-chip .plus { font-weight: 800; font-size: 16px; }
+
+  .form-input, .form-textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 10px;
+    padding: 13px 15px;
+    font-size: 15px; color: white;
+    font-family: inherit; transition: all 0.2s;
+  }
+  .form-input::placeholder, .form-textarea::placeholder {
+    color: rgba(255,255,255,0.6);
+  }
+  .form-input:focus, .form-textarea:focus {
+    outline: none;
+    background: rgba(255,255,255,0.22);
+    border-color: rgba(255,255,255,0.5);
+  }
+  .form-textarea { min-height: 100px; resize: vertical; }
+  .form-grid-2 {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  }
+  .form-availability-note {
+    background: rgba(255,255,255,0.10);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    font-size: 14px; line-height: 1.6;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .form-availability-note::before {
+    content: 'ⓘ';
+    font-size: 18px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .submit-btn {
+    width: 100%;
+    background: white;
+    color: var(--green-dark);
+    border: none;
+    padding: 19px 24px;
+    border-radius: 12px;
+    font-size: 18px; font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  }
+  .submit-btn:disabled {
+    opacity: 0.5; cursor: not-allowed; transform: none;
+  }
+  .submit-success {
+    margin-top: 16px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 12px;
+    padding: 28px;
+    text-align: center;
+    color: #fffdf8;
+  }
+  .submit-success-title { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+  .submit-success p { font-size: 16px; line-height: 1.7; opacity: 0.95; margin-bottom: 6px; }
+
+  footer {
+    text-align: center;
+    padding: 48px 24px 32px;
+    font-size: 13px;
+    color: var(--ink-mute);
+    border-top: 1px solid var(--border);
+    margin-top: 64px;
+  }
+  footer a { color: var(--green-dark); text-decoration: none; font-weight: 600; }
+
+  /* ===== Tablet ===== */
+  @media (max-width: 980px) {
+    .card-img-wrap { height: 280px; }
+    .cards { gap: 40px; }
+  }
+
+  /* ===== Mobile ===== */
+  @media (max-width: 720px) {
+    header { padding: 12px 20px; }
+    .logo-wrap img { height: 36px; }
+    .logo-tag { display: none; }
+    .hero { padding: 16px 14px 28px; }
+    .hero-frame { padding: 10px; }
+    .hero-photo { height: 220px; }
+    .hero-plate { margin: -44px 10px 0; padding: 22px 20px; }
+    .hero-greet { font-size: 26px; }
+    .hero-meta { font-size: 14px; flex-direction: column; align-items: stretch; }
+    .hero-stat { display: block; width: 100%; text-align: center; }
+    .hero-breakdown { display: block; }
+    main { padding: 0 20px; }
+    .city-head h2 { font-size: 38px; }
+    .sub-head h3 { font-size: 22px; }
+    .card-img-wrap { height: 220px; }
+    .tour-photo { margin-top: 36px; padding: 8px 8px 12px; }
+    .card-intro { padding: 24px 24px 0; }
+    .card-bottom { padding: 6px 24px 24px; }
+    .card-title { font-size: 23px; }
+    .price-amount { font-size: 30px; }
+    .pf-total-amt { font-size: 22px; }
+    .price-coverage { grid-template-columns: 1fr; }
+    .price-range { grid-template-columns: 1fr; }
+    .opt-versions { grid-template-columns: 1fr; }
+    .card-meta-strip { gap: 12px 14px; flex-direction: column; align-items: flex-start; }
+    .card-meta-strip .meta-item { align-items: flex-start; }
+    .combos-block { padding: 24px 20px; }
+    .combo-card { padding: 20px; }
+    .combo-bottom { flex-direction: column; align-items: stretch; }
+    .form-wrap { padding: 28px 22px; }
+    .form-wrap h2 { font-size: 24px; }
+    .form-grid-2 { grid-template-columns: 1fr; }
+    .terms { padding: 28px 24px; }
+    .summary-item { padding: 12px 14px; }
+  }
+
+  /* ===== Reduced motion (accessibility) ===== */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+<style>
+  .price-range.tiers4{grid-template-columns:repeat(4,1fr);gap:10px}
+  .price-range.tiers4 .price-range-col{padding:12px 8px}
+  @media (max-width:760px){.price-range.tiers4{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <img src="/logo.png" alt="פורטוגו">
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-frame">
+    <div class="hero-photo"></div>
+  </div>
+  <div class="hero-plate">
+    <div class="hero-greet">אולה, <bdi>Infinity Events</bdi></div>
+    <div class="hero-tagline">זוהי הצעתנו לסיורים פרטיים עבורכם</div>
+    <div class="hero-meta">
+      <span class="hero-stat">כמות משתתפים <b><bdi>עד כ-160</bdi></b></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Reusable SVG icons ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+      <polyline points="12 7 12 12 15 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24">
+      <path d="M12 22s8-7.5 8-13a8 8 0 0 0-16 0c0 5.5 8 13 8 13z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="icon-walking" viewBox="0 0 24 24">
+      <circle cx="13" cy="4" r="2" fill="currentColor"/>
+      <path d="M9 21l2-6 3 2v4M14 12l-3-3-2 3-3 0M15 11l3 1 2 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-bus" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="16" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <line x1="4" y1="11" x2="20" y2="11" stroke="currentColor" stroke-width="2"/>
+      <line x1="12" y1="4" x2="12" y2="11" stroke="currentColor" stroke-width="2"/>
+      <circle cx="8" cy="20" r="1.6" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="16" cy="20" r="1.6" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="icon-guide" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M5.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main>
+  <nav class="toc" aria-label="מה מחכה לכם בהצעה">
+    <div class="toc-head">מה מחכה לכם בהצעה?</div>
+    <ol class="toc-list">
+      <li><a href="#lisbon">
+        <span class="toc-num">1</span>
+        <span class="toc-text">
+          <span class="toc-title">סיורים בסביבת ליסבון</span>
+          <span class="toc-sub">
+            <b>סיורים רגליים בעיר:</b> ליסבון הקלאסית · סיור באזור בלם · סיור קולינרי בליסבון · סיור יהדות בליסבון<br>
+            <b>טיולי יום מחוץ לעיר:</b> סינטרה והסביבה · אראבידה והסביבה · אובידוש והסביבה
+          </span>
+        </span>
+        <span class="toc-arrow" aria-hidden="true">←</span>
+      </a></li>
+      <li><a href="#porto">
+        <span class="toc-num">2</span>
+        <span class="toc-text">
+          <span class="toc-title">סיורים בסביבת פורטו</span>
+          <span class="toc-sub">
+            <b>סיורים רגליים בעיר:</b> פורטו הקלאסית · סיור טעימות בפורטו<br>
+            <b>טיולי יום מחוץ לעיר:</b> עמק הדורו והסביבה
+          </span>
+        </span>
+        <span class="toc-arrow" aria-hidden="true">←</span>
+      </a></li>
+      <li><a href="#terms">
+        <span class="toc-num">3</span>
+        <span class="toc-text">
+          <span class="toc-title">תנאים והערות חשובות</span>
+        </span>
+        <span class="toc-arrow" aria-hidden="true">←</span>
+      </a></li>
+      <li><a href="#form">
+        <span class="toc-num">4</span>
+        <span class="toc-text">
+          <span class="toc-title">בחירת הסיורים המבוקשים</span>
+        </span>
+        <span class="toc-arrow" aria-hidden="true">←</span>
+      </a></li>
+    </ol>
+  </nav>
+  <style>.quote-note{background:var(--band);border:1px solid var(--border);border-inline-start:4px solid var(--terra);border-radius:12px;padding:16px 20px;margin:28px 0;font-size:16px;line-height:1.75;color:var(--ink)}.quote-note-title{display:block;font-weight:700;color:var(--forest);margin-bottom:4px}</style><div class="quote-note" id="quote-note"><span class="quote-note-title">הערות חשובות</span>המחיר לאדם בכל סיור נקבע לפי מספר הנרשמים הכולל לאותו סיור, בכל הסבבים יחד.<br>כל סיור יוצא לדרך החל מ-15 נרשמים. לקבוצה של פחות מ-15 נרשמים אפשר לפנות אלינו לתיאום פרטני בעלות מעודכנת.<br>מספר המשתתפים המרבי בכל סבב:<br>סיור ליסבון הקלאסי: 40 משתתפים<br>סיור באזור בלם: 40 משתתפים<br>סיור קולינרי: 24 משתתפים<br>סיור יום לסינטרה והסביבה: 34 משתתפים<br>כשמספר הנרשמים עובר את המקסימום, נפתח סבב נוסף.<br>המחיר הסופי נקבע לפי רשימת הנרשמים הסופית, והסכום הכולל לסיור לא יירד מהסכום של המדרגה הקודמת.</div>
+
+  <!-- ============================================ -->
+  <!-- ===========       LISBON         =========== -->
+  <!-- ============================================ -->
+  <section class="city-frame" id="lisbon">
+    <div class="city-head">
+      <h2>ליסבון</h2>
+    </div>
+
+    <!-- ====== INSIDE CITY ====== -->
+    <div class="subsection">
+      <div class="sub-head">
+        <h3>סיורים רגליים בתוך העיר</h3>
+        <div class="sub-legend">
+          <a class="legend-item" href="#t-classic-lisbon">ליסבון הקלאסית</a>
+          <a class="legend-item" href="#t-belem">סיור באזור בלם</a>
+          <a class="legend-item" href="#t-culinary">סיור קולינרי בליסבון</a>
+          <a class="legend-item" href="#t-jewish">סיור יהדות בליסבון</a>
+          <a class="legend-item legend-combo" href="#lisbon-combos">שילוב של שני סיורים ביום אחד</a>
+        </div>
+      </div>
+
+      <div class="cards">
+
+        <!-- CLASSIC LISBON -->
+        <div class="card" data-tour="classic-lisbon" data-tour-name="ליסבון הקלאסית">
+          <div class="card-top">
+          <div class="card-img-wrap">
+            <img src="/tours/classic-lisbon.jpg" alt="ליסבון הקלאסית">
+          </div>
+          <div class="card-intro">
+            <h3 class="card-title">ליסבון הקלאסית</h3>
+            <p class="card-tagline">שלוש שעות שיגרמו לכם להתאהב בעיר</p>
+
+            <div class="card-description">
+              <p>נצא לסיור מקיף וקולע באזורי המרכז של ליסבון:</p>
+              <ol class="desc-list">
+                <li><b><bdi>Chiado</bdi></b> - שכונה אלגנטית, מרכזית ותוססת עם בתי קפה היסטוריים, חנויות, כיכרות ואווירה ליסבונאית אמיתית.</li>
+                <li><b><bdi>Bairro Alto</bdi></b> - אחת השכונות הצבעוניות והמלאות חיים בעיר, המוכרת במיוחד בזכות הרחובות הצרים, הברים והאופי הבוהמייני שלה.</li>
+                <li><b><bdi>Baixa</bdi></b> - האזור המישורי של העיר אשר נבנה מחדש לאחר רעידת האדמה הגדולה, בו ממוקם גם הרובע היהודי ההיסטורי.</li>
+                <li><b><bdi>Alfama</bdi></b> - השכונה העתיקה ביותר בליסבון, שהיא מבוך יפיפיה של סמטאות, תצפיות, בתים צבעוניים וגם מדרגות 😊</li>
+              </ol>
+              <p>במהלך הסיור נעבור בנקודות תצפית סודיות, נבקר במונומנטים המרכזיים אך נטייל גם ברחובות הצרים והמיוחדים שהתייר הממוצע אינו מכיר. בין היתר נרחיב על ההיסטוריה של פורטוגל, על ההקשר היהודי ועל אופי השכונות המיוחדות. כמו כן, נכיר את סמלי העיר השונים, ותוכלו לטעום את הליקר המפורסם <bdi>Ginjinha</bdi>.</p>
+              <p>זהו <span class="hl">סיור מומלץ במיוחד למי שמגיע לליסבון בפעם הראשונה</span> ורוצה לקבל תמונה רחבה, מסודרת וחיה של העיר בתוך כמה שעות; להבין איפה כל דבר נמצא, מה הסיפור של המקום, ואיך להמשיך ליהנות מהעיר גם בהמשך הביקור.</p>
+              <p>ודאי שמעתם שליסבון היא עיר הררית ולכן באופן טבעי המסלול כולל עליות וירידות, אבל הוא בנוי בצורה האידיאלית ביותר להיכרות רחבה אך לא מעמיסה עם העיר. המסלול הוא ייחודי בכך ש<span class="hl">במשך שלוש שעות בלבד</span> הוא מאפשר לכם להכיר את העיר לעומקה ולהתאהב 😊</p>
+              <div class="desc-note">
+                <span class="note-label">חשוב לדעת:</span>
+                <ul>
+                  <li>חשוב להכיר שבסיור עם רכב צמוד ישנה מגבלה להגיע לכל האזורים, ובעיקר לשכונת אלפמה. לכן ככל שאין מגבלות הליכה, נמליץ שלא להיעזר ברכב לאורך רוב הסיור.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="card-bottom">
+            <div class="card-meta-strip">
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-clock"/></svg><span>משך הסיור: <strong>כ-3 שעות</strong></span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-pin"/></svg><span>נקודת המפגש: <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Pra%C3%A7a+Lu%C3%ADs+de+Cam%C3%B5es+Lisbon" target="_blank" rel="noopener"><bdi>Praça Luís de Camões</bdi></a></span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-bus"/></svg><span><strong>סיור עם רכב צמוד</strong></span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-guide"/></svg><span><strong>מדריך דובר עברית</strong></span></div>
+            </div>
+
+            <div class="price-family">
+              <div class="price-family-cap">המחיר עבור הקבוצה שלכם</div>
+              <div class="pf-row"><span class="pf-amt">72€</span> <span class="pf-unit">למבוגר</span></div>
+              <div class="pf-row"><span class="pf-amt">52€</span> <span class="pf-unit">לילד</span></div>
+              <div class="pf-row"><span class="pf-free">ללא עלות</span> <span class="pf-unit">לפעוט</span></div>
+              <div class="pf-total"><span class="pf-total-label">סה"כ לקבוצתכם</span><span class="pf-total-amt">680€</span></div>
+            </div>
+
+            <div class="price-coverage" style="grid-template-columns: 1fr;">
+              <div class="coverage-block included">
+                <div class="coverage-label">✓ כלול במחיר</div>
+                <ul class="coverage-list">
+                  <li>רכב צמוד לכ-3 שעות, לרבות איסוף והחזרה.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card-action">
+              <button class="interest-btn" onclick="toggleInterest(this, 'classic-lisbon')">
+                <span class="check-icon"></span><span class="btn-label">מעניין אותנו</span>
+              </button>
+              <div class="date-wrap">
+                <div class="date-input-wrap">
+                  <div class="date-input-label">📅 באיזה תאריך תרצו לבצע את הסיור?</div>
+                  <div class="date-input-row">
+                    <input class="date-input" type="date" onclick="if(this.showPicker)this.showPicker()">
+                    <div class="date-input-check">✓</div>
+                  </div>
+                  <div class="date-note">בחירת התאריך מעבירה אלינו את הבקשה לבדיקת זמינות, זה אינו אישור סופי.</div>
+                  <div class="date-saved-msg">נרשם. תוכלו להמשיך לסיור הבא או לדלג לטופס למטה.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BELEM -->
+        <div class="card" data-tour="belem" data-tour-name="בלם">
+          <div class="card-top">
+          <div class="card-img-wrap">
+            <img src="/tours/belem.jpg" alt="בלם">
+          </div>
+          <div class="card-intro">
+            <h3 class="card-title">סיור באזור בלם</h3>
+            <p class="card-tagline">מסע בעקבות מגלי הארצות בתור הזהב של פורטוגל</p>
+
+            <div class="card-description">
+              <p>נצא לסיור רגלי בשכונת <b>בלם (<bdi>Belém</bdi>)</b>, אחד האזורים היפים והחשובים בליסבון, שממנו יצאו הספנים הפורטוגלים אל הים הפתוח בתקופת עידן התגליות. האזור נמצא כשישה קילומטרים מערבה ממרכז העיר, ובו שלושה אתרים מרכזיים:</p>
+              <ol class="desc-list">
+                <li><b>מגדל בלם (<bdi>Torre de Belém</bdi>)</b> מצודה מהמאה ה-16 על שפת נהר הטז'ו, מסמליה המוכרים של ליסבון ואתר מורשת עולמית של אונסק"ו.</li>
+                <li><b>אנדרטת מגלי הארצות (<bdi>Padrão dos Descobrimentos</bdi>)</b> אנדרטה מרשימה בצורת חרטום של ספינה, עליה מוטמעות הדמויות המרכזיות שהובילו את התקופה שבה פורטוגל יצאה לגלות את העולם.</li>
+                <li><b>מנזר ז'רונימוש (<bdi>Mosteiro dos Jerónimos</bdi>)</b> מנזר מפואר בסגנון המנואלי, אחד המבנים היפים בפורטוגל, וגם הוא אתר מורשת עולמית.</li>
+              </ol>
+              <p>במהלך הסיור נטייל בין האתרים המפורסמים וכמה הפתעות נוספות באזור. נדבר על עידן התגליות ועל החותם שהוא השאיר על האזור ועל פורטוגל כולה. לסיום נטעם את הקינוח הפורטוגלי המפורסם, הפשטל דה נאטה (<bdi>Pastel de Nata</bdi>), בגרסתו המקורית במאפייה ההיסטורית <b><bdi>Pastéis de Belém</bdi></b>, בדיוק במקום שבו הוא נולד לפני כמעט 200 שנה 😊</p>
+              <p>זהו <span class="hl">סיור מומלץ במיוחד למי שאוהב לשלב היסטוריה ואדריכלות</span> מרשימה עם טעם מתוק, ולמי שרוצה להכיר את הצד הימי והמלכותי של ליסבון, מעבר למרכז ההיסטורי. תתכוננו לאזור שונה בתכלית מהמראות המפורסמים של מרכז ליסבון.</p>
+              <div class="desc-note">
+                <span class="note-label">חשוב לדעת:</span>
+                <ul>
+                  <li>בלם נמצאת כ-6 ק"מ ממרכז ליסבון, והרכב הצמוד לוקח אתכם לשם ובחזרה.</li>
+                  <li>הסיור עצמו קליל וקצר יחסית באזור מישורי ומשתלב נהדר כהמשך לסיור של ליסבון הקלאסית.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="card-bottom">
+            <div class="card-meta-strip">
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-clock"/></svg><span>משך הסיור: <strong>כשעה וחצי</strong></span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-pin"/></svg><span>נקודת המפגש: <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Torre+de+Bel%C3%A9m+Lisbon" target="_blank" rel="noopener"><bdi>Torre de Belém</bdi></a></span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-bus"/></svg><span><strong>סיור עם רכב צמוד</strong></span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-guide"/></svg><span><strong>מדריך דובר עברית</strong></span></div>
+            </div>
+
+            <div class="price-family">
+              <div class="price-family-cap">המחיר עבור הקבוצה שלכם</div>
+              <div class="pf-row"><span class="pf-amt">57€</span> <span class="pf-unit">למבוגר</span></div>
+              <div class="pf-row"><span class="pf-amt">45€</span> <span class="pf-unit">לילד</span></div>
+              <div class="pf-row"><span class="pf-free">ללא עלות</span> <span class="pf-unit">לפעוט</span></div>
+              <div class="pf-total"><span class="pf-total-label">סה"כ לקבוצתכם</span><span class="pf-total-amt">546€</span></div>
+            </div>
+
+            <div class="price-coverage" style="grid-template-columns: 1fr;">
+              <div class="coverage-block included">
+                <div class="coverage-label">✓ כלול במחיר</div>
+                <ul class="coverage-list">
+                  <li>רכב צמוד לכשעתיים, לרבות איסוף והחזרה</li>
+                  <li>טעימה של המאפה המסורתי, פשטל דה בלם</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card-action">
+              <button class="interest-btn" onclick="toggleInterest(this, 'belem')">
+                <span class="check-icon"></span><span class="btn-label">מעניין אותנו</span>
+              </button>
+              <div class="date-wrap">
+                <div class="date-input-wrap">
+                  <div class="date-input-label">📅 באיזה תאריך תרצו לבצע את הסיור?</div>
+                  <div class="date-input-row">
+                    <input class="date-input" type="date" onclick="if(this.showPicker)this.showPicker()">
+                    <div class="date-input-check">✓</div>
+                  </div>
+                  <div class="date-note">בחירת התאריך מעבירה אלינו את הבקשה לבדיקת זמינות, זה אינו אישור סופי.</div>
+                  <div class="date-saved-msg">נרשם. תוכלו להמשיך לסיור הבא או לדלג לטופס למטה.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CULINARY -->
+        <div class="card no-select" data-tour="culinary" data-tour-name="קולינרי בליסבון">
+          <div class="card-top">
+          <div class="card-img-wrap">
+            <img src="/tours/culinary-lisbon.jpg" alt="סיור קולינרי">
+          </div>
+          <div class="card-intro">
+            <h3 class="card-title">סיור קולינרי בליסבון</h3>
+            <p class="card-tagline">מסע בעקבות הקולינריה והתרבות הפורטוגזיות</p>
+
+            <div class="card-description">
+              <p>המטבח הפורטוגלי טומן בחובו היסטוריה מרתקת של שילוב בין עמים ומדינות. בסיור הקולינרי שלנו נטעם <span class="hl">מאכלים ומשקאות פורטוגליים ייחודיים למקום</span>. לאורך המסלול נטייל בין הסימטאות היפות של ליסבון ונבקר במגוון מקומות בעלי אופי משתנה. חלק מהטעימות ינתנו בישיבה במקומות השונים, חלק על הדרך וחלק כמו המקומיים ממש בפינות השונות של העיר. מלבד הטעמים, המסלול כולל ביקור באתרים מעניינים, לרבות תצפית מרהיבה, חנות ספרים עתיקה ואיך לא, שוק האוכל המפורסם של ליסבון.</p>
+              <p><span class="hl">ניתן לבחור בין סיור בוקר לבין סיור צהריים</span>, וכל אחד מהם מותאם בצורה מדויקת לשעת היום:</p>
+              <p><strong>סיור קולינרי בבוקר</strong> כולל מאפים פורטוגלים לצד קפה אמיתי, "פשטל דה בקלאו" בליווי משקה מקומי פופולארי, סרדינים בשילוב יין מקומי ומטעמים נוספים שיפתחו לכם את היום בטעם טוב.</p>
+              <p><strong>סיור קולינרי בצהריים</strong> מציע מנות חמות ומפתיעות: נשנושי ביס עסיסיים, מנת בקלאו אותנטית בצלחת, גם כאן סרדינים בשילוב יין מקומי ועוד הפתעות משובחות שישלימו את החוויה.</p>
+              <p>חקרנו את השטח היטב ויצרנו עבורכם מסלול שהוא כולו ביס אחד מושלם 😊</p>
+              <div class="desc-note">
+                <span class="note-label">חשוב לדעת:</span>
+                <ul>
+                  <li>ככל שאתם מעוניינים באפשרויות צמחוניות, יש ליידע אותנו מראש.</li>
+                  <li>במקרה של מגבלות מיוחדות, רצוי לוודא איתנו התאמה והתכנות.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="card-bottom">
+            <div class="card-meta-strip">
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-clock"/></svg><span>משך הסיור: <strong>כ-3 שעות</strong></span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-pin"/></svg><span>נקודת המפגש: מול החנות <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Wells+Rua+Garrett+53+Lisboa" target="_blank" rel="noopener"><bdi>Wells</bdi></a>, בכתובת <bdi>R. Garrett 53 57</bdi></span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-walking"/></svg><span><strong>סיור רגלי</strong></span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-guide"/></svg><span><strong>מדריך דובר עברית</strong></span></div>
+            </div>
+
+            <div class="price-family-cap">המחיר לפי מספר המשתתפים</div>
+            <div class="price-range">
+              <div class="price-range-col">
+                <div class="price-range-head">בקבוצה של <b><bdi>8</bdi> עד <bdi>11</bdi></b> משתתפים</div>
+                <div class="pf-row"><span class="pf-amt">72€</span> <span class="pf-unit">לאדם</span></div>
+              </div>
+              <div class="price-range-col">
+                <div class="price-range-head">בקבוצה של <b><bdi>12</bdi> עד <bdi>15</bdi></b> משתתפים</div>
+                <div class="pf-row"><span class="pf-amt">70€</span> <span class="pf-unit">לאדם</span></div>
+              </div>
+            </div>
+
+            <div class="price-coverage">
+              <div class="coverage-block included">
+                <div class="coverage-label">✓ כלול במחיר</div>
+                <ul class="coverage-list">
+                  <li>טעימות של מגוון מאכלים ומשקאות</li>
+                </ul>
+              </div>
+              <div class="coverage-block excluded">
+                <div class="coverage-label">✗ לא כלול</div>
+                <ul class="coverage-list">
+                  <li>הזמנות מעבר לתפריט הקבוע של המסלול</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card-action">
+              <div class="opt-choose-lead">איזו גרסה מעניינת אתכם?</div>
+              <div class="opt-versions">
+                <div class="opt-pick" data-tour="culinary-morning" data-tour-name="סיור קולינרי בבוקר">
+                  <button class="interest-btn" data-off="מעניין אותנו קולינרי בוקר" data-on="✓ נבחר, קולינרי בוקר" onclick="toggleInterest(this, 'culinary-morning')">
+                    <span class="check-icon"></span><span class="btn-label">מעניין אותנו קולינרי בוקר</span>
+                  </button>
+                  <div class="date-wrap">
+                    <div class="date-input-wrap">
+                      <div class="date-input-label">📅 תאריך מבוקש</div>
+                      <div class="date-input-row">
+                        <input class="date-input" type="date" onclick="if(this.showPicker)this.showPicker()">
+                        <div class="date-input-check">✓</div>
+                      </div>
+                      <div class="date-saved-msg">נרשם.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="opt-pick" data-tour="culinary-afternoon" data-tour-name="סיור קולינרי בצהריים">
+                  <button class="interest-btn" data-off="מעניין אותנו קולינרי צהריים" data-on="✓ נבחר, קולינרי צהריים" onclick="toggleInterest(this, 'culinary-afternoon')">
+                    <span class="check-icon"></span><span class="btn-label">מעניין אותנו קולינרי צהריים</span>
+                  </button>
+                  <div class="date-wrap">
+                    <div class="date-input-wrap">
+                      <div class="date-input-label">📅 תאריך מבוקש</div>
+                      <div class="date-input-row">
+                        <input class="date-input" type="date" onclick="if(this.showPicker)this.showPicker()">
+                        <div class="date-input-check">✓</div>
+                      </div>
+                      <div class="date-saved-msg">נרשם.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- JEWISH -->
+        <div class="card" data-tour="jewish" data-tour-name="יהדות בליסבון" id="t-jewish">
+          <div class="card-top">
+          <div class="card-img-wrap">
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="סיור יהדות בליסבון">
+          </div>
+          <div class="card-intro">
+            <h3 class="card-title">סיור יהדות בליסבון</h3>
+            <p class="card-tagline">מסע מרתק בעקבות הקהילה היהודית שנעלמה... וחזרה לחיים</p>
+
+            <div class="card-description">
+              <p>מאחורי הסמטאות הציוריות של <b>אלפמה (<bdi>Alfama</bdi>)</b> והכיכרות היפות של מרכז ליסבון מסתתר אחד הפרקים המרתקים והפחות מוכרים בתולדות העם היהודי. בסיור הליכה ייחודי של כשעתיים נצא למסע בזמן, אל ימי הזוהר של יהדות פורטוגל, תקופה שבה יהודים שימשו כרופאים, אסטרונומים, סוחרים ויועצי מלכים, והיו שותפים משמעותיים להפיכתה של פורטוגל למעצמה עולמית.</p>
+              <p>יחד נגלה כיצד הפכה אחת הקהילות היהודיות המשגשגות באירופה לקהילה שנאלצה להסתתר, נשמע על גירוש ספרד והשפעתו על פורטוגל, ההמרות בכפייה, האינקוויזיציה והאנוסים. נכיר סיפורים מעוררי השראה על דמויות יהודיות שהשפיעו על ההיסטוריה העולמית, מ<b>דונה גרציה נשיא (<bdi>Dona Gracia Nasi</bdi>)</b> ועד <b>אריסטידש דה סוזה מנדש (<bdi>Aristides de Sousa Mendes</bdi>)</b>, חסיד אומות העולם שהציל אלפי יהודים בתקופת השואה.</p>
+              <p>בין סמטאות <b>הרובע היהודי העתיק</b>, <b>כיכר רוסיו (<bdi>Rossio</bdi>)</b>, <b>כנסיית סאו דומינגוש (<bdi>Igreja de São Domingos</bdi>)</b> ואתרים נוספים, נחבר בין ההיסטוריה לבין ליסבון של ימינו ונגלה כיצד העיר בוחרת כיום להנציח את עברה היהודי.</p>
+              <p><span class="hl">גם אם ביקרתם כבר בליסבון, אחרי הסיור הזה אתם תסתכלו על העיר בעיניים אחרות.</span></p>
+              <div class="desc-note">
+                <span class="note-label">חשוב לדעת:</span>
+                <ul>
+                  <li>הסיור מתקיים באזורי המרכז של העיר ובחלקו חופף למסלול של ליסבון הקלאסית. אם תבחרו להשתתף בשני הסיורים, תהיה חזרה על תכנים בנקודות מסוימות: בקלאסית ההיסטוריה היהודית מועברת בעיקריה בלבד, ובסיור היהדות מוגש הסיפור המלא על כל רבדיו.</li>
+                  <li>מומלץ להצטייד בנעלי הליכה נוחות ובקבוק מים.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="card-bottom">
+            <div class="card-meta-strip">
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-clock"/></svg><span>משך הסיור: <strong>כשעתיים</strong></span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-pin"/></svg><span>נקודת המפגש: כיכר רוסיו <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Column+of+Pedro+IV+Rossio+Lisbon" target="_blank" rel="noopener"><bdi>Praça Dom Pedro IV</bdi></a>, מתחת לפסל דון פדרו</span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-walking"/></svg><span><strong>סיור רגלי</strong></span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-guide"/></svg><span><strong>מדריך דובר עברית</strong></span></div>
+            </div>
+
+            <div class="price-family">
+              <div class="price-family-cap">המחיר עבור הקבוצה שלכם</div>
+              <div class="pf-row"><span class="pf-amt">40€</span> <span class="pf-unit">למבוגר</span></div>
+              <div class="pf-row"><span class="pf-amt">20€</span> <span class="pf-unit">לילד</span></div>
+              <div class="pf-row"><span class="pf-free">ללא עלות</span> <span class="pf-unit">לפעוט</span></div>
+              <div class="pf-total"><span class="pf-total-label">סה"כ לקבוצתכם</span><span class="pf-total-amt">240€</span></div>
+            </div>
+
+            <div class="card-action">
+              <button class="interest-btn" onclick="toggleInterest(this, 'jewish')">
+                <span class="check-icon"></span><span class="btn-label">מעניין אותנו</span>
+              </button>
+              <div class="date-wrap">
+                <div class="date-input-wrap">
+                  <div class="date-input-label">📅 באיזה תאריך תרצו לבצע את הסיור?</div>
+                  <div class="date-input-row">
+                    <input class="date-input" type="date" onclick="if(this.showPicker)this.showPicker()">
+                    <div class="date-input-check">✓</div>
+                  </div>
+                  <div class="date-note">בחירת התאריך מעבירה אלינו את הבקשה לבדיקת זמינות, זה אינו אישור סופי.</div>
+                  <div class="date-saved-msg">נרשם. תוכלו להמשיך לסיור הבא או לדלג לטופס למטה.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="tour-photo"><img src="/hero-quote-lisbon.jpg" alt="קבוצה בסיור בליסבון"></div>
+
+      <!-- ====== LISBON COMBOS ====== -->
+      <hr class="combos-divider">
+      <div class="combos-block" id="lisbon-combos">
+        <h4 class="combos-head">שילוב של שני סיורים בעיר ביום אחד</h4>
+        <p class="combos-sub">אם אתם רוצים לקיים טיול של יום מלא בעיר, ניתן לשלב שני סיורים ביחד, עם הפסקה של כשעה וחצי באמצע. בסיור הקולינרי יש שתי אפשרויות, בוקר או צהריים, כך שנוצרים שני שילובים אפשריים.</p>
+        <div class="combos-list">
+
+          <div class="combo-card" data-tour="combo-classic-belem" data-tour-name="שילוב: קלאסית + בלם">
+            <div class="combo-header">
+              <div class="combo-title">ליסבון הקלאסית + סיור באזור בלם</div>
+              <div class="combo-duration">⏱ סה"כ כ-7 שעות</div>
+            </div>
+            <div class="combo-plan">
+              <div class="combo-plan-step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                  <span class="step-label">בוקר: ליסבון הקלאסית</span>
+                  <span class="step-detail">נקודת מפגש: <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Pra%C3%A7a+Lu%C3%ADs+de+Cam%C3%B5es+Lisbon" target="_blank" rel="noopener"><bdi>Praça Luís de Camões</bdi></a></span>
+                </div>
+              </div>
+              <div class="combo-plan-step break">
+                <div class="step-num">⏸</div>
+                <div class="step-content">
+                  <span class="step-label">הפסקה</span>
+                  <span class="step-detail">כשעה וחצי לארוחת צהריים ומנוחה</span>
+                </div>
+              </div>
+              <div class="combo-plan-step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                  <span class="step-label">צהריים: בלם</span>
+                  <span class="step-detail">נקודת מפגש: <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Torre+de+Bel%C3%A9m+Lisbon" target="_blank" rel="noopener"><bdi>Torre de Belém</bdi></a></span>
+                </div>
+              </div>
+            </div>
+            <div class="combo-note">⚠ המעבר בין מרכז העיר לאזור בלם נעשה באופן עצמאי (תחבורה ציבורית, אובר או מונית).</div>
+            <div class="price-family">
+              <div class="price-family-cap">המחיר עבור הקבוצה שלכם</div>
+              <div class="pf-row"><span class="pf-amt">65€</span> <span class="pf-unit">למבוגר</span></div>
+              <div class="pf-row"><span class="pf-amt">33€</span> <span class="pf-unit">לילד</span></div>
+              <div class="pf-row"><span class="pf-free">ללא עלות</span> <span class="pf-unit">לפעוט</span></div>
+              <div class="pf-total"><span class="pf-total-label">סה"כ לקבוצתכם</span><span class="pf-total-amt">586€</span></div>
+            </div>
+            <div class="combo-single-action">
+              <button class="interest-btn" onclick="toggleInterest(this, 'combo-classic-belem')">
+                <span class="check-icon"></span><span class="btn-label">מעניין אותנו</span>
+              </button>
+            </div>
+            <div class="date-wrap">
+              <div class="date-input-wrap">
+                <div class="date-input-label">📅 באיזה תאריך תרצו לבצע את היום המלא?</div>
+                <div class="date-input-row">
+                  <input class="date-input" type="date" onclick="if(this.showPicker)this.showPicker()">
+                  <div class="date-input-check">✓</div>
+                </div>
+                <div class="date-note">בחירת התאריך מעבירה אלינו את הבקשה לבדיקת זמינות, זה אינו אישור סופי.</div>
+                <div class="date-saved-msg">נרשם. תוכלו להמשיך לסיור הבא או לדלג לטופס למטה.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="combo-card no-select" data-tour-name="שילוב: קולינרי + קלאסית">
+            <div class="combo-header">
+              <div class="combo-title">ליסבון הקלאסית + סיור קולינרי</div>
+              <div class="combo-duration">⏱ סה"כ כ-8 שעות</div>
+            </div>
+            <div class="combo-plan">
+              <div class="combo-plan-step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                  <span class="step-label">בוקר: ליסבון הקלאסית</span>
+                  <span class="step-detail">נקודת מפגש: <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Pra%C3%A7a+Lu%C3%ADs+de+Cam%C3%B5es+Lisbon" target="_blank" rel="noopener"><bdi>Praça Luís de Camões</bdi></a></span>
+                </div>
+              </div>
+              <div class="combo-plan-step break">
+                <div class="step-num">⏸</div>
+                <div class="step-content">
+                  <span class="step-label">הפסקה</span>
+                  <span class="step-detail">כשעה וחצי להפסקה ומנוחה</span>
+                </div>
+              </div>
+              <div class="combo-plan-step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                  <span class="step-label">צהריים: הסיור הקולינרי</span>
+                  <span class="step-detail">נקודת מפגש: מול החנות <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Wells+Rua+Garrett+53+Lisboa" target="_blank" rel="noopener"><bdi>Wells</bdi></a>, בכתובת <bdi>R. Garrett 53 57</bdi></span>
+                </div>
+              </div>
+            </div>
+            <div class="combo-flip-note">💡 מעדיפים להתחיל עם הסיור הקולינרי בבוקר? בגרסת בוקר הסדר מתהפך: מתחילים בסיור הקולינרי וממשיכים לליסבון הקלאסית.</div>
+            <div class="price-family">
+              <div class="price-family-cap">המחיר עבור הקבוצה שלכם</div>
+              <div class="pf-row"><span class="pf-amt">112€</span> <span class="pf-unit">למבוגר</span></div>
+              <div class="pf-row"><span class="pf-amt">60€</span> <span class="pf-unit">לילד</span></div>
+              <div class="pf-row"><span class="pf-amt">20€</span> <span class="pf-unit">לפעוט</span></div>
+              <div class="pf-total"><span class="pf-total-label">סה"כ לקבוצתכם</span><span class="pf-total-amt">1,036€</span></div>
+            </div>
+            <div class="opt-choose-lead opt-choose-center">איזו גרסה מתאימה לכם?</div>
+            <div class="opt-versions">
+
+              <div class="opt-pick combo-version" data-tour="combo-culinary-classic-afternoon" data-tour-name="שילוב: קלאסית + קולינרי בצהריים">
+                <button class="interest-btn" data-off="מעניין אותנו שילוב קולינרי בגרסת צהריים" data-on="✓ נבחרה גרסת צהריים" onclick="toggleInterest(this, 'combo-culinary-classic-afternoon')">
+                  <span class="check-icon"></span><span class="btn-label">מעניין אותנו שילוב קולינרי בגרסת צהריים</span>
+                </button>
+                <div class="date-wrap">
+                  <div class="date-input-wrap">
+                    <div class="date-input-label">📅 תאריך מבוקש</div>
+                    <div class="date-input-row">
+                      <input class="date-input" type="date" onclick="if(this.showPicker)this.showPicker()">
+                      <div class="date-input-check">✓</div>
+                    </div>
+                    <div class="date-saved-msg">נרשם.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="opt-pick combo-version" data-tour="combo-culinary-classic-morning" data-tour-name="שילוב: קולינרי בבוקר + קלאסית">
+                <button class="interest-btn" data-off="מעניין אותנו שילוב קולינרי בגרסת בוקר" data-on="✓ נבחרה גרסת בוקר" onclick="toggleInterest(this, 'combo-culinary-classic-morning')">
+                  <span class="check-icon"></span><span class="btn-label">מעניין אותנו שילוב קולינרי בגרסת בוקר</span>
+                </button>
+                <div class="date-wrap">
+                  <div class="date-input-wrap">
+                    <div class="date-input-label">📅 תאריך מבוקש</div>
+                    <div class="date-input-row">
+                      <input class="date-input" type="date" onclick="if(this.showPicker)this.showPicker()">
+                      <div class="date-input-check">✓</div>
+                    </div>
+                    <div class="date-saved-msg">נרשם.</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="combo-card no-select" data-tour-name="שילוב: קולינרי + בלם">
+            <div class="combo-header">
+              <div class="combo-title">סיור באזור בלם + סיור קולינרי</div>
+              <div class="combo-duration">⏱ סה"כ כ-7 שעות</div>
+            </div>
+            <div class="combo-plan">
+              <div class="combo-plan-step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                  <span class="step-label">בוקר: סיור באזור בלם</span>
+                  <span class="step-detail">נקודת מפגש: <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Torre+de+Bel%C3%A9m+Lisbon" target="_blank" rel="noopener"><bdi>Torre de Belém</bdi></a></span>
+                </div>
+              </div>
+              <div class="combo-plan-step break">
+                <div class="step-num">⏸</div>
+                <div class="step-content">
+                  <span class="step-label">הפסקה</span>
+                  <span class="step-detail">כשעה וחצי להפסקה ומנוחה</span>
+                </div>
+              </div>
+              <div class="combo-plan-step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                  <span class="step-label">צהריים: הסיור הקולינרי</span>
+                  <span class="step-detail">נקודת מפגש: מול החנות <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Wells+Rua+Garrett+53+Lisboa" target="_blank" rel="noopener"><bdi>Wells</bdi></a>, בכתובת <bdi>R. Garrett 53 57</bdi></span>
+                </div>
+              </div>
+            </div>
+            <div class="combo-flip-note">💡 מעדיפים להתחיל עם הסיור הקולינרי בבוקר? בגרסת בוקר הסדר מתהפך: מתחילים בסיור הקולינרי וממשיכים לאזור בלם.</div>
+            <div class="combo-note">⚠ המעבר בין מרכז העיר לאזור בלם נעשה באופן עצמאי (תחבורה ציבורית, אובר או מונית).</div>
+            <div class="price-family">
+              <div class="price-family-cap">המחיר עבור הקבוצה שלכם</div>
+              <div class="pf-row"><span class="pf-amt">97€</span> <span class="pf-unit">למבוגר</span></div>
+              <div class="pf-row"><span class="pf-amt">53€</span> <span class="pf-unit">לילד</span></div>
+              <div class="pf-row"><span class="pf-amt">20€</span> <span class="pf-unit">לפעוט</span></div>
+              <div class="pf-total"><span class="pf-total-label">סה"כ לקבוצתכם</span><span class="pf-total-amt">902€</span></div>
+            </div>
+            <div class="opt-choose-lead opt-choose-center">איזו גרסה מתאימה לכם?</div>
+            <div class="opt-versions">
+
+              <div class="opt-pick combo-version" data-tour="combo-culinary-belem-afternoon" data-tour-name="שילוב: בלם + קולינרי בצהריים">
+                <button class="interest-btn" data-off="מעניין אותנו שילוב קולינרי בגרסת צהריים" data-on="✓ נבחרה גרסת צהריים" onclick="toggleInterest(this, 'combo-culinary-belem-afternoon')">
+                  <span class="check-icon"></span><span class="btn-label">מעניין אותנו שילוב קולינרי בגרסת צהריים</span>
+                </button>
+                <div class="date-wrap">
+                  <div class="date-input-wrap">
+                    <div class="date-input-label">📅 תאריך מבוקש</div>
+                    <div class="date-input-row">
+                      <input class="date-input" type="date" onclick="if(this.showPicker)this.showPicker()">
+                      <div class="date-input-check">✓</div>
+                    </div>
+                    <div class="date-saved-msg">נרשם.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="opt-pick combo-version" data-tour="combo-culinary-belem-morning" data-tour-name="שילוב: קולינרי בבוקר + בלם">
+                <button class="interest-btn" data-off="מעניין אותנו שילוב קולינרי בגרסת בוקר" data-on="✓ נבחרה גרסת בוקר" onclick="toggleInterest(this, 'combo-culinary-belem-morning')">
+                  <span class="check-icon"></span><span class="btn-label">מעניין אותנו שילוב קולינרי בגרסת בוקר</span>
+                </button>
+                <div class="date-wrap">
+                  <div class="date-input-wrap">
+                    <div class="date-input-label">📅 תאריך מבוקש</div>
+                    <div class="date-input-row">
+                      <input class="date-input" type="date" onclick="if(this.showPicker)this.showPicker()">
+                      <div class="date-input-check">✓</div>
+                    </div>
+                    <div class="date-saved-msg">נרשם.</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="combo-card no-select" data-tour-name="שילוב: יהדות + קולינרי">
+            <div class="combo-header">
+              <div class="combo-title">סיור יהדות + סיור קולינרי</div>
+              <div class="combo-duration">⏱ סה"כ כ-6 וחצי שעות</div>
+            </div>
+            <div class="combo-plan">
+              <div class="combo-plan-step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                  <span class="step-label">בוקר: סיור היהדות</span>
+                  <span class="step-detail">נקודת מפגש: כיכר רוסיו <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Column+of+Pedro+IV+Rossio+Lisbon" target="_blank" rel="noopener"><bdi>Praça Dom Pedro IV</bdi></a>, מתחת לפסל דון פדרו</span>
+                </div>
+              </div>
+              <div class="combo-plan-step break">
+                <div class="step-num">⏸</div>
+                <div class="step-content">
+                  <span class="step-label">הפסקה</span>
+                  <span class="step-detail">כשעה וחצי לארוחת צהריים ומנוחה</span>
+                </div>
+              </div>
+              <div class="combo-plan-step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                  <span class="step-label">צהריים: הסיור הקולינרי</span>
+                  <span class="step-detail">נקודת מפגש: מול החנות <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Wells+Rua+Garrett+53+Lisboa" target="_blank" rel="noopener"><bdi>Wells</bdi></a>, בכתובת <bdi>R. Garrett 53 57</bdi></span>
+                </div>
+              </div>
+            </div>
+            <div class="combo-flip-note">💡 מעדיפים להתחיל עם הסיור הקולינרי בבוקר? בגרסת בוקר הסדר מתהפך: מתחילים בסיור הקולינרי וממשיכים לסיור היהדות.</div>
+            <div class="price-family">
+              <div class="price-family-cap">המחיר עבור הקבוצה שלכם</div>
+              <div class="pf-row"><span class="pf-amt">115€</span> <span class="pf-unit">למבוגר</span></div>
+              <div class="pf-row"><span class="pf-amt">58€</span> <span class="pf-unit">לילד</span></div>
+              <div class="pf-row"><span class="pf-free">ללא עלות</span> <span class="pf-unit">לפעוט</span></div>
+              <div class="pf-total"><span class="pf-total-label">סה"כ לקבוצתכם</span><span class="pf-total-amt">690€</span></div>
+            </div>
+            <div class="opt-choose-lead opt-choose-center">איזו גרסה מתאימה לכם?</div>
+            <div class="opt-versions">
+
+              <div class="opt-pick combo-version" data-tour="combo-jewish-culinary-afternoon" data-tour-name="שילוב: יהדות בבוקר + קולינרי בצהריים">
+                <button class="interest-btn" data-off="מעניין אותנו שילוב קולינרי בגרסת צהריים" data-on="✓ נבחרה גרסת צהריים" onclick="toggleInterest(this, 'combo-jewish-culinary-afternoon')">
+                  <span class="check-icon"></span><span class="btn-label">מעניין אותנו שילוב קולינרי בגרסת צהריים</span>
+                </button>
+                <div class="date-wrap">
+                  <div class="date-input-wrap">
+                    <div class="date-input-label">📅 תאריך מבוקש</div>
+                    <div class="date-input-row">
+                      <input class="date-input" type="date" onclick="if(this.showPicker)this.showPicker()">
+                      <div class="date-input-check">✓</div>
+                    </div>
+                    <div class="date-saved-msg">נרשם.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="opt-pick combo-version" data-tour="combo-jewish-culinary-morning" data-tour-name="שילוב: קולינרי בבוקר + יהדות">
+                <button class="interest-btn" data-off="מעניין אותנו שילוב קולינרי בגרסת בוקר" data-on="✓ נבחרה גרסת בוקר" onclick="toggleInterest(this, 'combo-jewish-culinary-morning')">
+                  <span class="check-icon"></span><span class="btn-label">מעניין אותנו שילוב קולינרי בגרסת בוקר</span>
+                </button>
+                <div class="date-wrap">
+                  <div class="date-input-wrap">
+                    <div class="date-input-label">📅 תאריך מבוקש</div>
+                    <div class="date-input-row">
+                      <input class="date-input" type="date" onclick="if(this.showPicker)this.showPicker()">
+                      <div class="date-input-check">✓</div>
+                    </div>
+                    <div class="date-saved-msg">נרשם.</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="combo-card no-select" data-tour-name="שילוב: יהדות + בלם">
+            <div class="combo-header">
+              <div class="combo-title">סיור יהדות + סיור באזור בלם</div>
+              <div class="combo-duration">⏱ סה"כ כ-5 שעות</div>
+            </div>
+            <div class="combo-plan">
+              <div class="combo-plan-step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                  <span class="step-label">בוקר: סיור היהדות</span>
+                  <span class="step-detail">נקודת מפגש: כיכר רוסיו <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Column+of+Pedro+IV+Rossio+Lisbon" target="_blank" rel="noopener"><bdi>Praça Dom Pedro IV</bdi></a>, מתחת לפסל דון פדרו</span>
+                </div>
+              </div>
+              <div class="combo-plan-step break">
+                <div class="step-num">⏸</div>
+                <div class="step-content">
+                  <span class="step-label">הפסקה</span>
+                  <span class="step-detail">כשעה וחצי לארוחת צהריים ומנוחה</span>
+                </div>
+              </div>
+              <div class="combo-plan-step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                  <span class="step-label">צהריים: בלם</span>
+                  <span class="step-detail">נקודת מפגש: <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Torre+de+Bel%C3%A9m+Lisbon" target="_blank" rel="noopener"><bdi>Torre de Belém</bdi></a></span>
+                </div>
+              </div>
+            </div>
+            <div class="combo-note">⚠ המעבר בין מרכז העיר לאזור בלם נעשה באופן עצמאי (תחבורה ציבורית, אובר או מונית).</div>
+            <div class="combo-flip-note">💡 מעדיפים להתחיל בבלם? בגרסת בוקר הסדר מתהפך: מתחילים בבלם וממשיכים לסיור היהדות בצהריים.</div>
+            <div class="price-family">
+              <div class="price-family-cap">המחיר עבור הקבוצה שלכם</div>
+              <div class="pf-row"><span class="pf-amt">68€</span> <span class="pf-unit">למבוגר</span></div>
+              <div class="pf-row"><span class="pf-amt">34€</span> <span class="pf-unit">לילד</span></div>
+              <div class="pf-row"><span class="pf-free">ללא עלות</span> <span class="pf-unit">לפעוט</span></div>
+              <div class="pf-total"><span class="pf-total-label">סה"כ לקבוצתכם</span><span class="pf-total-amt">408€</span></div>
+            </div>
+            <div class="opt-choose-lead opt-choose-center">איזו גרסה מתאימה לכם?</div>
+            <div class="opt-versions">
+
+              <div class="opt-pick combo-version" data-tour="combo-jewish-belem-jewish-first" data-tour-name="שילוב: יהדות בבוקר + בלם">
+                <button class="interest-btn" data-off="מעניין אותנו, יהדות בבוקר ובלם בצהריים" data-on="✓ נבחר, יהדות בבוקר" onclick="toggleInterest(this, 'combo-jewish-belem-jewish-first')">
+                  <span class="check-icon"></span><span class="btn-label">מעניין אותנו, יהדות בבוקר ובלם בצהריים</span>
+                </button>
+                <div class="date-wrap">
+                  <div class="date-input-wrap">
+                    <div class="date-input-label">📅 תאריך מבוקש</div>
+                    <div class="date-input-row">
+                      <input class="date-input" type="date" onclick="if(this.showPicker)this.showPicker()">
+                      <div class="date-input-check">✓</div>
+                    </div>
+                    <div class="date-saved-msg">נרשם.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="opt-pick combo-version" data-tour="combo-jewish-belem-belem-first" data-tour-name="שילוב: בלם בבוקר + יהדות">
+                <button class="interest-btn" data-off="מעניין אותנו, בלם בבוקר ויהדות בצהריים" data-on="✓ נבחר, בלם בבוקר" onclick="toggleInterest(this, 'combo-jewish-belem-belem-first')">
+                  <span class="check-icon"></span><span class="btn-label">מעניין אותנו, בלם בבוקר ויהדות בצהריים</span>
+                </button>
+                <div class="date-wrap">
+                  <div class="date-input-wrap">
+                    <div class="date-input-label">📅 תאריך מבוקש</div>
+                    <div class="date-input-row">
+                      <input class="date-input" type="date" onclick="if(this.showPicker)this.showPicker()">
+                      <div class="date-input-check">✓</div>
+                    </div>
+                    <div class="date-saved-msg">נרשם.</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== OUTSIDE LISBON ====== -->
+    <div class="subsection">
+      <div class="sub-head">
+        <h3>טיולי יום מחוץ לעיר</h3>
+        <div class="sub-legend">
+          <a class="legend-item" href="#t-sintra">סינטרה והסביבה</a>
+          <a class="legend-item" href="#t-arrabida">אראבידה והסביבה</a>
+          <a class="legend-item" href="#t-obidos">אובידוש והסביבה</a>
+        </div>
+      </div>
+
+      <div class="cards">
+
+        <!-- SINTRA -->
+        <div class="card" data-tour="sintra" data-tour-name="סינטרה">
+          <div class="card-top">
+          <div class="card-img-wrap">
+            <img src="/tours/sintra.jpg" alt="סינטרה">
+          </div>
+          <div class="card-intro">
+            <h3 class="card-title">סינטרה והסביבה</h3>
+            <p class="card-tagline">סינטרה, קאבו דה רוקה, בוקה דו אינפרנו וקשקאיש - טיול היום הפופולרי ביותר בסביבת ליסבון</p>
+
+            <div class="card-description">
+              <p>ביום זה נצא לטיול עם רכב צמוד למספר מקומות מיוחדים מחוץ לליסבון:</p>
+              <ol class="desc-list">
+                <li><b>סינטרה (<bdi>Sintra</bdi>)</b> עיירה קסומה השוכנת כ-30 ק"מ מליסבון. סינטרה ידועה בארמונות והמבנים המרשימים שלה מתקופות שונות וביערות שהיא מציעה בכל גווני הירוק. הביקור שם יגרום לכם להרגיש חלק מאגדה.</li>
+                <li><b>קאבו דה רוקה (<bdi>Cabo da Roca</bdi>)</b> הנקודה המערבית ביותר ביבשת אירופה.</li>
+                <li><b>בוקה דו אינפרנו (<bdi>Boca do Inferno</bdi>)</b> הידועה בשם "פי הגהנום", בשל המראה המיוחד של הגלים המתנפצים אל תוך פתח ענק שנפער בסלע.</li>
+                <li><b>קשקאיש (<bdi>Cascais</bdi>)</b> שהיתה פעם כפר דייגים קטן והיום היא עיירת נופש מפוארת, עם רחובות יפים, בתי קפה וחופים מקסימים.</li>
+              </ol>
+              <p>את היום נתחיל עם איסוף מהמלון ונסיעה לעבר סינטרה. נבקר ב<span class="hl">ארמון הפנה המפורסם, האתר המבוקש ביותר</span> ואחד הסמלים הידועים של פורטוגל. בביקור נטייל בגני הפארק המקיפים את הארמון, נסתובב בין המרפסות ונקודות התצפית וניכנס גם אל חדרי הארמון כדי להכיר את הסיפורים וההיסטוריה שמאחורי המקום.</p>
+              <p>לאחר סינטרה נסע לעבר קאבו דה רוקה, הנקודה המערבית ביותר באירופה. שם נחווה את עוצמת האוקיינוס האטלנטי כשנבקר בצוקים המתנשאים לגובה של כ-140 מטרים מעליו.</p>
+              <p>בהמשך נעצור בבוקה דו אינפרנו, הידועה בשם "פי הגהנום", בשל המראה המיוחד של הגלים המתנפצים אל תוך פתח ענק שנפער בסלע.</p>
+              <p>לבסוף, נסע לעבר קשקאיש, עיירת הנופש המפורסמת, שם נאכל ארוחת צהריים, תוכלו להסתובב בין רחובותיה היפים ואם המזל יאיר לנו פנים, גם לרדת לבקר בחוף.</p>
+              <div class="desc-note">
+                <span class="note-label">חשוב לדעת:</span>
+                <ul>
+                  <li>הביקור בארמון הפנה מצריך טיפוס בעלייה של כ-10 דקות. במקרה של קשיי הליכה ניתן להשתמש בשאטל פנימי בעלות נוספת של 5€ לאדם. יצוין מראש כי השאטל לא מדלג על כל העלייה, חלק מהדרך עדיין יש לעלות ברגל. אם תרצו להשתמש בשירות השאטל, אנא ידעו אותנו מראש במעמד התיאום.</li>
+                  <li>בסיורים היומיים שלנו מוצעת הדרכה ממוקדת באתרים הרלוונטיים, בשילוב זמן להסתובב באופן חופשי ועצמאי בעצירות השונות.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="card-bottom">
+            <div class="card-meta-strip">
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-clock"/></svg><span>משך הסיור: <strong>כ-8 שעות</strong></span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-pin"/></svg><span>איסוף מהמלון</span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-bus"/></svg><span><strong>יום מלא עם רכב צמוד</strong></span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-guide"/></svg><span><strong>מדריך דובר עברית</strong></span></div>
+            </div>
+
+            <div class="price-family">
+              <div class="price-family-cap">המחיר עבור הקבוצה שלכם</div>
+              <div class="pf-row"><span class="pf-amt">105€</span> <span class="pf-unit">למבוגר</span></div>
+              <div class="pf-row"><span class="pf-amt">53€</span> <span class="pf-unit">לילד</span></div>
+              <div class="pf-row"><span class="pf-free">ללא עלות</span> <span class="pf-unit">לפעוט</span></div>
+              <div class="pf-total"><span class="pf-total-label">סה"כ לקבוצתכם</span><span class="pf-total-amt">946€</span></div>
+            </div>
+
+            <div class="price-coverage">
+              <div class="coverage-block included">
+                <div class="coverage-label">✓ כלול במחיר</div>
+                <ul class="coverage-list">
+                  <li>רכב צמוד לאורך כל היום, לרבות איסוף והחזרה</li>
+                  <li>כרטיס כניסה מלא לארמון הפנה, כולל החלק הפנימי של המוזיאון</li>
+                </ul>
+              </div>
+              <div class="coverage-block excluded">
+                <div class="coverage-label">✗ לא כלול</div>
+                <ul class="coverage-list">
+                  <li>ארוחת הצהריים</li>
+                  <li>שאטל פנימי בארמון הפנה (5€ לאדם, אופציונלי לבחירה)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card-action">
+              <button class="interest-btn" onclick="toggleInterest(this, 'sintra')">
+                <span class="check-icon"></span><span class="btn-label">מעניין אותנו</span>
+              </button>
+              <div class="date-wrap">
+                <div class="date-input-wrap">
+                  <div class="date-input-label">📅 באיזה תאריך תרצו לבצע את הסיור?</div>
+                  <div class="date-input-row">
+                    <input class="date-input" type="date" onclick="if(this.showPicker)this.showPicker()">
+                    <div class="date-input-check">✓</div>
+                  </div>
+                  <div class="date-note">בחירת התאריך מעבירה אלינו את הבקשה לבדיקת זמינות, זה אינו אישור סופי.</div>
+                  <div class="date-saved-msg">נרשם. תוכלו להמשיך לסיור הבא או לדלג לטופס למטה.</div>
+                  <div class="shuttle-opt">
+                    <label class="shuttle-check">
+                      <input type="checkbox" class="shuttle-checkbox" onchange="toggleShuttle(this)">
+                      <span>נרצה שאטל פנימי בארמון הפנה (תוספת 5€ לאדם)</span>
+                    </label>
+                    <div class="shuttle-count" style="display:none">
+                      <label>עבור כמה אנשים?</label>
+                      <input type="number" min="1" max="50" class="shuttle-num" placeholder="מספר" oninput="updateSummary()">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ARRABIDA -->
+        <div class="card" data-tour="arrabida" data-tour-name="אראבידה">
+          <div class="card-top">
+          <div class="card-img-wrap">
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="אראבידה">
+          </div>
+          <div class="card-intro">
+            <h3 class="card-title">אראבידה והסביבה</h3>
+            <p class="card-tagline">טיול יומי לאזור שמורת אראבידה ואתרים אותנטיים בסביבתה</p>
+
+            <div class="card-description">
+              <p>ביום זה נצא דרומה מליסבון, לכמה מקומות מיוחדים שרוב התיירים לא מגיעים אליהם. אם תשאלו את המדריכים שלנו, הם ישתפו ש<span class="hl">זה הטיול האהוב עליהם ביותר</span>!</p>
+              <p>המסלול מעגלי וחוצה את שני הגשרים המפורסמים של ליסבון: בהלוך נחצה את הגשר הכי ארוך באירופה, <b><bdi>Vasco da Gama</bdi></b>, בצדה המזרחי של העיר, ובחזור נחצה את הגשר האדום, <b><bdi>Ponte 25 de Abril</bdi></b>, אשר נהוג להשוות ל"גולדן גייט ברידג'" ונמצא בצדה המערבי של העיר.</p>
+              <p>המקומות שנבקר:</p>
+              <ol class="desc-list">
+                <li><b>טירת פלמלה (<bdi>Palmela</bdi>)</b> אחת הטירות העתיקות בפורטוגל, שממנה נשקפת תצפית מרהיבה על האזור.</li>
+                <li><b>שמורת הטבע אראבידה (<bdi>Serra da Arrábida</bdi>)</b> שמרהיבה לכל אורך הדרך. נעצור בנקודה שממנה מתגלים החופים המיוחדים שלה.</li>
+                <li><b>עיירת אזייטאו (<bdi>Azeitão</bdi>)</b> שם נבקר בשני מקומות: מפעל מקומי לאריחים בעבודת יד ויקב מקומי שבו נשתתף בסיור (המתנהל באנגלית).</li>
+                <li><b>עיירת החוף סזימברה (<bdi>Sesimbra</bdi>)</b> המפורסמת במסעדות הדגים שלה, שם נעצור לארוחת צהריים.</li>
+                <li>בדרך חזרה נעצור בנקודת התצפית המפורסמת למרגלות הפסל <b><bdi>Cristo Rei</bdi></b>.</li>
+              </ol>
+              <div class="desc-note">
+                <span class="note-label">חשוב לדעת:</span>
+                <ul>
+                  <li>בסיורים היומיים שלנו מוצעת הדרכה ממוקדת באתרים הרלוונטיים, בשילוב זמן להסתובב באופן חופשי ועצמאי בעצירות השונות.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="card-bottom">
+            <div class="card-meta-strip">
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-clock"/></svg><span>משך הסיור: <strong>כ-8 שעות</strong></span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-pin"/></svg><span>איסוף מהמלון</span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-bus"/></svg><span><strong>יום מלא עם רכב צמוד</strong></span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-guide"/></svg><span><strong>מדריך דובר עברית</strong></span></div>
+            </div>
+
+            <div class="price-family-cap">המחיר לפי מספר המשתתפים</div>
+            <div class="price-range">
+              <div class="price-range-col">
+                <div class="price-range-head">בקבוצה של <b><bdi>8</bdi></b> משתתפים</div>
+                <div class="pf-row"><span class="pf-amt">115€</span> <span class="pf-unit">לאדם</span></div>
+                <div class="pf-total"><span class="pf-total-label">סה"כ</span><span class="pf-total-amt">920€</span></div>
+              </div>
+              <div class="price-range-col">
+                <div class="price-range-head">בקבוצה של <b><bdi>12</bdi></b> משתתפים</div>
+                <div class="pf-row"><span class="pf-amt">105€</span> <span class="pf-unit">לאדם</span></div>
+                <div class="pf-total"><span class="pf-total-label">סה"כ</span><span class="pf-total-amt">1,260€</span></div>
+              </div>
+            </div>
+
+            <div class="price-coverage">
+              <div class="coverage-block included">
+                <div class="coverage-label">✓ כלול במחיר</div>
+                <ul class="coverage-list">
+                  <li>רכב צמוד לאורך כל היום, לרבות איסוף והחזרה</li>
+                  <li>ביקור ביקב המקומי בשילוב טעימות יין</li>
+                  <li>ביקור במפעל האריחים</li>
+                </ul>
+              </div>
+              <div class="coverage-block excluded">
+                <div class="coverage-label">✗ לא כלול</div>
+                <ul class="coverage-list">
+                  <li>ארוחת הצהריים</li>
+                  <li>עלייה לתצפית של הפסל של ישו</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card-action">
+              <button class="interest-btn" onclick="toggleInterest(this, 'arrabida')">
+                <span class="check-icon"></span><span class="btn-label">מעניין אותנו</span>
+              </button>
+              <div class="date-wrap">
+                <div class="date-input-wrap">
+                  <div class="date-input-label">📅 באיזה תאריך תרצו לבצע את הסיור?</div>
+                  <div class="date-input-row">
+                    <input class="date-input" type="date" onclick="if(this.showPicker)this.showPicker()">
+                    <div class="date-input-check">✓</div>
+                  </div>
+                  <div class="date-note">בחירת התאריך מעבירה אלינו את הבקשה לבדיקת זמינות, זה אינו אישור סופי.</div>
+                  <div class="date-saved-msg">נרשם. תוכלו להמשיך לסיור הבא או לדלג לטופס למטה.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- OBIDOS -->
+        <div class="card" data-tour="obidos" data-tour-name="אובידוש">
+          <div class="card-top">
+          <div class="card-img-wrap">
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="אובידוש">
+          </div>
+          <div class="card-intro">
+            <h3 class="card-title">אובידוש והסביבה</h3>
+            <p class="card-tagline">בטאליה, נזארה ואובידוש - טיול יומי לרצועת החוף המערבית של פורטוגל</p>
+
+            <div class="card-description">
+              <p>ביום זה נצא לטיול עם רכב צמוד ונבקר בשלושה יעדים ברצועה המערבית של פורטוגל:</p>
+              <ol class="desc-list">
+                <li><b>בטאליה (<bdi>Batalha</bdi>)</b> עיר "הקרב", המפורסמת בזכות המנזר המרשים שלה.</li>
+                <li><b>נזארה (<bdi>Nazaré</bdi>)</b> הלוא היא "נצרת", ואת הסיבה נגלה לכם שם.</li>
+                <li><b>אובידוש (<bdi>Óbidos</bdi>)</b> עיירה ציורית שמוקפת חומה עד היום.</li>
+              </ol>
+              <p>נתחיל את היום עם איסוף מהמלון וניסע ליעד הראשון, העיר בטאליה. שם נבקר במנזר בטאליה המפורסם, שנבנה במאה ה-14, כשלוש שנים לאחר הניצחון הגדול של הפורטוגלים על הספרדים.</p>
+              <p>משם נמשיך לנזארה. מעבר לשם הייחודי, היא ידועה כמקום שבו נרשמו <span class="hl">הגלים הגבוהים בעולם</span>, ומדי שנה מתקיימות בה תחרויות הגלישה המוכרות ביותר. נעצור לתצפית מרהיבה על האוקיינוס והגלים.</p>
+              <p>ולסיום, בחלקו האחרון של היום, נגיע לאובידוש, עיירה ציורית מימי הביניים. נעצור להפסקת צהריים ולשיטוט חופשי בין הסמטאות. בזמן החופשי תוכלו לטייל על החומה שמקיפה את העיירה עד היום, לטעום את <b>הז'ינז'יניה (<bdi>Ginjinha</bdi>)</b> המסורתית בכוס שוקולד, שמקורה דווקא כאן, ולהסתובב במדרחוב הססגוני של המקום.</p>
+              <div class="desc-note">
+                <span class="note-label">חשוב לדעת:</span>
+                <ul>
+                  <li>בסיורים היומיים שלנו מוצעת הדרכה ממוקדת באתרים הרלוונטיים, בשילוב זמן להסתובב באופן חופשי ועצמאי בעצירות השונות.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="card-bottom">
+            <div class="card-meta-strip">
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-clock"/></svg><span>משך הסיור: <strong>כ-8 שעות</strong></span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-pin"/></svg><span>איסוף מהמלון</span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-bus"/></svg><span><strong>יום מלא עם רכב צמוד</strong></span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-guide"/></svg><span><strong>מדריך דובר עברית</strong></span></div>
+            </div>
+
+            <div class="price-family">
+              <div class="price-family-cap">המחיר עבור הקבוצה שלכם</div>
+              <div class="pf-row"><span class="pf-amt">120€</span> <span class="pf-unit">למבוגר</span></div>
+              <div class="pf-row"><span class="pf-amt">60€</span> <span class="pf-unit">לילד</span></div>
+              <div class="pf-row"><span class="pf-free">ללא עלות</span> <span class="pf-unit">לפעוט</span></div>
+              <div class="pf-total"><span class="pf-total-label">סה"כ לקבוצתכם</span><span class="pf-total-amt">1,080€</span></div>
+            </div>
+
+            <div class="price-coverage">
+              <div class="coverage-block included">
+                <div class="coverage-label">✓ כלול במחיר</div>
+                <ul class="coverage-list">
+                  <li>רכב צמוד לאורך כל היום, לרבות איסוף והחזרה</li>
+                  <li>כרטיס הכניסה למנזר בטאליה</li>
+                  <li>כרטיס הכניסה לתצפית בנזארה</li>
+                </ul>
+              </div>
+              <div class="coverage-block excluded">
+                <div class="coverage-label">✗ לא כלול</div>
+                <ul class="coverage-list">
+                  <li>ארוחת צהריים</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card-action">
+              <button class="interest-btn" onclick="toggleInterest(this, 'obidos')">
+                <span class="check-icon"></span><span class="btn-label">מעניין אותנו</span>
+              </button>
+              <div class="date-wrap">
+                <div class="date-input-wrap">
+                  <div class="date-input-label">📅 באיזה תאריך תרצו לבצע את הסיור?</div>
+                  <div class="date-input-row">
+                    <input class="date-input" type="date" onclick="if(this.showPicker)this.showPicker()">
+                    <div class="date-input-check">✓</div>
+                  </div>
+                  <div class="date-note">בחירת התאריך מעבירה אלינו את הבקשה לבדיקת זמינות, זה אינו אישור סופי.</div>
+                  <div class="date-saved-msg">נרשם. תוכלו להמשיך לסיור הבא או לדלג לטופס למטה.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="tour-photo"><img src="/moment-sintra.jpg" alt="קבוצה בטיול בסינטרה"></div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- ===========       PORTO          =========== -->
+  <!-- ============================================ -->
+  <section class="city-frame" id="porto">
+    <div class="city-head">
+      <h2>פורטו</h2>
+    </div>
+
+    <!-- ====== INSIDE CITY ====== -->
+    <div class="subsection">
+      <div class="sub-head">
+        <h3>סיורים רגליים בתוך העיר</h3>
+        <div class="sub-legend">
+          <a class="legend-item" href="#t-porto-classic">פורטו הקלאסית</a>
+          <a class="legend-item" href="#t-porto-tastings">סיור טעימות בפורטו</a>
+          <a class="legend-item legend-combo" href="#porto-combos">שילוב של שני סיורים ביום אחד</a>
+        </div>
+      </div>
+
+      <div class="cards">
+
+        <!-- PORTO CLASSIC -->
+        <div class="card" data-tour="porto-classic" data-tour-name="פורטו הקלאסית">
+          <div class="card-top">
+          <div class="card-img-wrap">
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="פורטו הקלאסית">
+          </div>
+          <div class="card-intro">
+            <h3 class="card-title">פורטו הקלאסית</h3>
+            <p class="card-tagline">שלוש שעות שיגרמו לכם להתאהב בעיר</p>
+
+            <div class="card-description">
+              <p>נצא לסיור מקיף וקולע באזורי המרכז של פורטו:</p>
+              <ol class="desc-list">
+                <li><b>באישה (<bdi>Baixa</bdi>)</b> לב ליבה של העיר, עם הכיכרות, הרחובות הראשיים והמבנים ההיסטוריים.</li>
+                <li><b>ויטוריה (<bdi>Vitória</bdi>)</b> השכונה שבה שכן הגטו היהודי של פורטו, רחובות צרים ואותנטיים.</li>
+                <li><b>ריביירה (<bdi>Ribeira</bdi>)</b> אזור הנהר השוקק למרגלות הדורו, אחת הפינות היפות בעיר ואתר מורשת עולמית.</li>
+              </ol>
+              <p>נתחיל את הסיור עם מוקדי העניין של האזור הראשון, הבאישה. משם נמשיך דרך השכונה בה היה ממוקם הגטו היהודי, נתקדם דרך אזורים נוספים של הבאישה, גלויים ונסתרים כאחד, ונסיים באזור הריביירה השוקק למרגלות נהר הדורו. לאורך הסיור נעבור באתרי החובה המוכרים, אך גם נוביל אתכם לפינות קטנות ונסתרות שכיף לגלות בעיר. נגלה נקודות תצפית חבויות, נתרשם מההיסטוריה המרתקת של העיר ונהנה מקסמיה.</p>
+              <p>זהו <span class="hl">סיור מומלץ במיוחד למי שמגיע לפורטו בפעם הראשונה</span> ורוצה לקבל תמונה רחבה, מסודרת וחיה של העיר, להבין איפה הכל נמצא ואיך להמשיך ליהנות ממנה בהמשך הביקור. פורטו בנויה על גבעות ומשכך הסיור כולל גם עליות וירידות, אבל הוא בנוי באופן האידיאלי ביותר כדי שתוכלו להכיר את העיר לעומק מבלי להעמיס. <span class="hl">כל מה שצריך זה שלוש שעות אתנו</span> 😊</p>
+              <div class="desc-note">
+                <span class="note-label">חשוב לדעת:</span>
+                <ul>
+                  <li>חשוב להכיר שבסיור עם רכב צמוד ישנה מגבלה להגיע לכל האזורים. לכן ככל שאין מגבלות הליכה, נמליץ שלא להיעזר ברכב לאורך רוב הסיור.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="card-bottom">
+            <div class="card-meta-strip">
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-clock"/></svg><span>משך הסיור: <strong>כ-3 שעות</strong></span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-pin"/></svg><span>נקודת המפגש: <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Pra%C3%A7a+de+Gomes+Teixeira+Porto" target="_blank" rel="noopener"><bdi>Praça de Gomes Teixeira</bdi></a></span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-bus"/></svg><span><strong>סיור עם רכב צמוד</strong></span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-guide"/></svg><span><strong>מדריך דובר עברית</strong></span></div>
+            </div>
+
+            <div class="price-family-cap">המחיר לפי מספר המשתתפים</div>
+            <div class="price-range">
+              <div class="price-range-col">
+                <div class="price-range-head">בקבוצה של <b><bdi>11</bdi></b> משתתפים<span class="price-range-sub">8 מבוגרים, 2 ילדים ופעוט</span></div>
+                <div class="pf-row"><span class="pf-amt">40€</span> <span class="pf-unit">למבוגר</span></div>
+                <div class="pf-row"><span class="pf-amt">20€</span> <span class="pf-unit">לילד</span></div>
+                <div class="pf-row"><span class="pf-free">ללא עלות</span> <span class="pf-unit">לפעוט</span></div>
+                <div class="pf-total"><span class="pf-total-label">סה"כ</span><span class="pf-total-amt">360€</span></div>
+              </div>
+              <div class="price-range-col">
+                <div class="price-range-head">בקבוצה של <b><bdi>15</bdi></b> משתתפים<span class="price-range-sub">12 מבוגרים, 2 ילדים ופעוט</span></div>
+                <div class="pf-row"><span class="pf-amt">35€</span> <span class="pf-unit">למבוגר</span></div>
+                <div class="pf-row"><span class="pf-amt">18€</span> <span class="pf-unit">לילד</span></div>
+                <div class="pf-row"><span class="pf-free">ללא עלות</span> <span class="pf-unit">לפעוט</span></div>
+                <div class="pf-total"><span class="pf-total-label">סה"כ</span><span class="pf-total-amt">456€</span></div>
+              </div>
+            </div>
+
+            <div class="price-coverage" style="grid-template-columns: 1fr;">
+              <div class="coverage-block included">
+                <div class="coverage-label">✓ כלול במחיר</div>
+                <ul class="coverage-list">
+                  <li>רכב צמוד לכ-3 שעות, לרבות איסוף והחזרה.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card-action">
+              <button class="interest-btn" onclick="toggleInterest(this, 'porto-classic')">
+                <span class="check-icon"></span><span class="btn-label">מעניין אותנו</span>
+              </button>
+              <div class="date-wrap">
+                <div class="date-input-wrap">
+                  <div class="date-input-label">📅 באיזה תאריך תרצו לבצע את הסיור?</div>
+                  <div class="date-input-row">
+                    <input class="date-input" type="date" onclick="if(this.showPicker)this.showPicker()">
+                    <div class="date-input-check">✓</div>
+                  </div>
+                  <div class="date-note">בחירת התאריך מעבירה אלינו את הבקשה לבדיקת זמינות, זה אינו אישור סופי.</div>
+                  <div class="date-saved-msg">נרשם. תוכלו להמשיך לסיור הבא או לדלג לטופס למטה.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PORTO TASTINGS -->
+        <div class="card" data-tour="porto-tastings" data-tour-name="טעימות פורטו">
+          <div class="card-top">
+          <div class="card-img-wrap">
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="טעימות פורטו">
+          </div>
+          <div class="card-intro">
+            <h3 class="card-title">סיור טעימות בפורטו</h3>
+            <p class="card-tagline">מסע בעקבות הטעמים והיינות של צפון פורטוגל</p>
+
+            <div class="card-description">
+              <p>צפון פורטוגל הוא אזור של טעמים עזים ויינות מהמפורסמים בעולם, ובסיור הזה נכיר אותו דרך הרגליים והבטן. בעוד שהסיור מתחיל מהעיר פורטו, רובו מתקיים מצדו השני של נהר הדורו, בעיר שנקראת <b>וילה נובה דה גאיה (<bdi>Vila Nova de Gaia</bdi>)</b>. לשם אנו מגיעים בחצייה רגלית של הגשר המפורסם <b>דום לואיש הראשון (<bdi>Ponte Luís I</bdi>)</b>.</p>
+              <p>לאורך המסלול <span class="hl">נשלב טעימות של מאכלים מקומיים אותנטיים</span>: גבינות מהאזור, מנה ייחודית של דג הבקאלה (הפורטוגלי המפורסם), נקניקים מסורתיים, נשנושים מקומיים ועוד טעמים שמספרים את הסיפור של המטבח הצפוני.</p>
+              <p>לצד האוכל <span class="hl">נטעם גם את המשקאות שמאפיינים את האזור</span>: יין ירוק (<bdi>Vinho Verde</bdi>) מרענן, יין אדום מקומי, בירה פורטוגלית, ובמרכז הכל, יינות הפורט המתוקים שהפכו את העיר למפורסמת בעולם.</p>
+              <p>גם המקומות שנבקר בהם מגוונים: מבתי עסק ותיקים ואותנטיים, דרך חנות בוטיק ושוק מקומי, ועד מרכז טעימות ליינות הפורט, שם נסגור את המסע בכוס פורט אמיתית.</p>
+              <div class="desc-note">
+                <span class="note-label">חשוב לדעת:</span>
+                <ul>
+                  <li>הסיור כולל טעימות אלכוהול ומיועד לבגירים. אפשר להתאים גם טעימות ללא אלכוהול לפי בקשה.</li>
+                  <li>ככל שאתם מעוניינים באפשרויות צמחוניות, יש ליידע אותנו מראש.</li>
+                  <li>במקרה של מגבלות מיוחדות, רצוי לוודא איתנו התאמה והתכנות.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="card-bottom">
+            <div class="card-meta-strip">
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-clock"/></svg><span>משך הסיור: <strong>כ-3 שעות</strong></span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-pin"/></svg><span>נקודת המפגש: <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=S%C3%A9+do+Porto" target="_blank" rel="noopener"><bdi>Sé do Porto</bdi></a></span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-walking"/></svg><span><strong>סיור רגלי</strong></span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-guide"/></svg><span><strong>מדריך דובר עברית</strong></span></div>
+            </div>
+
+            <div class="price-family">
+              <div class="price-family-cap">המחיר עבור הקבוצה שלכם</div>
+              <div class="pf-row"><span class="pf-amt">72€</span> <span class="pf-unit">למבוגר</span></div>
+              <div class="pf-row"><span class="pf-amt">40€</span> <span class="pf-unit">לילד</span></div>
+              <div class="pf-row"><span class="pf-amt">20€</span> <span class="pf-unit">לפעוט</span></div>
+              <div class="pf-total"><span class="pf-total-label">סה"כ לקבוצתכם</span><span class="pf-total-amt">676€</span></div>
+            </div>
+
+            <div class="price-coverage">
+              <div class="coverage-block included">
+                <div class="coverage-label">✓ כלול במחיר</div>
+                <ul class="coverage-list">
+                  <li>טעימות של מגוון מאכלים ומשקאות</li>
+                </ul>
+              </div>
+              <div class="coverage-block excluded">
+                <div class="coverage-label">✗ לא כלול</div>
+                <ul class="coverage-list">
+                  <li>הזמנות מעבר לתפריט הקבוע של המסלול</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card-action">
+              <button class="interest-btn" onclick="toggleInterest(this, 'porto-tastings')">
+                <span class="check-icon"></span><span class="btn-label">מעניין אותנו</span>
+              </button>
+              <div class="date-wrap">
+                <div class="date-input-wrap">
+                  <div class="date-input-label">📅 באיזה תאריך תרצו לבצע את הסיור?</div>
+                  <div class="date-input-row">
+                    <input class="date-input" type="date" onclick="if(this.showPicker)this.showPicker()">
+                    <div class="date-input-check">✓</div>
+                  </div>
+                  <div class="date-note">בחירת התאריך מעבירה אלינו את הבקשה לבדיקת זמינות, זה אינו אישור סופי.</div>
+                  <div class="date-saved-msg">נרשם. תוכלו להמשיך לסיור הבא או לדלג לטופס למטה.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ====== PORTO COMBOS ====== -->
+      <hr class="combos-divider">
+      <div class="combos-block" id="porto-combos">
+        <h4 class="combos-head">שילוב של שני סיורים בעיר ביום אחד</h4>
+        <p class="combos-sub">אם אתם רוצים לקיים טיול של יום מלא בעיר, ניתן לשלב את שני הסיורים ביום אחד, עם הפסקה של כשעה וחצי באמצע.</p>
+        <div class="combos-list">
+
+          <div class="combo-card" data-tour="combo-porto-classic-tastings" data-tour-name="שילוב: פורטו קלאסית + טעימות">
+            <div class="combo-header">
+              <div class="combo-title">פורטו הקלאסית + סיור טעימות</div>
+              <div class="combo-duration">⏱ סה"כ כ-7 שעות</div>
+            </div>
+            <div class="combo-plan">
+              <div class="combo-plan-step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                  <span class="step-label">בוקר: פורטו הקלאסית</span>
+                  <span class="step-detail">נקודת מפגש: <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Pra%C3%A7a+de+Gomes+Teixeira+Porto" target="_blank" rel="noopener"><bdi>Praça de Gomes Teixeira</bdi></a></span>
+                </div>
+              </div>
+              <div class="combo-plan-step break">
+                <div class="step-num">⏸</div>
+                <div class="step-content">
+                  <span class="step-label">הפסקה</span>
+                  <span class="step-detail">כשעה וחצי לארוחת צהריים ומנוחה</span>
+                </div>
+              </div>
+              <div class="combo-plan-step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                  <span class="step-label">צהריים: סיור הטעימות</span>
+                  <span class="step-detail">נקודת מפגש: <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=S%C3%A9+do+Porto" target="_blank" rel="noopener"><bdi>Sé do Porto</bdi></a></span>
+                </div>
+              </div>
+            </div>
+            <div class="price-family">
+              <div class="price-family-cap">המחיר עבור הקבוצה שלכם</div>
+              <div class="pf-row"><span class="pf-amt">112€</span> <span class="pf-unit">למבוגר</span></div>
+              <div class="pf-row"><span class="pf-amt">60€</span> <span class="pf-unit">לילד</span></div>
+              <div class="pf-row"><span class="pf-amt">20€</span> <span class="pf-unit">לפעוט</span></div>
+              <div class="pf-total"><span class="pf-total-label">סה"כ לקבוצתכם</span><span class="pf-total-amt">1,036€</span></div>
+            </div>
+            <div class="combo-single-action">
+              <button class="interest-btn" onclick="toggleInterest(this, 'combo-porto-classic-tastings')">
+                <span class="check-icon"></span><span class="btn-label">מעניין אותנו</span>
+              </button>
+            </div>
+            <div class="date-wrap">
+              <div class="date-input-wrap">
+                <div class="date-input-label">📅 באיזה תאריך תרצו לבצע את היום המלא?</div>
+                <div class="date-input-row">
+                  <input class="date-input" type="date" onclick="if(this.showPicker)this.showPicker()">
+                  <div class="date-input-check">✓</div>
+                </div>
+                <div class="date-note">בחירת התאריך מעבירה אלינו את הבקשה לבדיקת זמינות, זה אינו אישור סופי.</div>
+                <div class="date-saved-msg">נרשם. תוכלו להמשיך לסיור הבא או לדלג לטופס למטה.</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== OUTSIDE PORTO ====== -->
+    <div class="subsection">
+      <div class="sub-head">
+        <h3>טיולי יום מחוץ לעיר</h3>
+        <div class="sub-legend">
+          <a class="legend-item" href="#t-douro">עמק הדורו והסביבה</a>
+        </div>
+      </div>
+
+      <div class="cards">
+
+        <!-- DOURO -->
+        <div class="card" data-tour="douro" data-tour-name="עמק הדורו">
+          <div class="card-top">
+          <div class="card-img-wrap">
+            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="עמק הדורו">
+          </div>
+          <div class="card-intro">
+            <h3 class="card-title">עמק הדורו והסביבה</h3>
+            <p class="card-tagline">טיול יום לטרסות, הכרמים והנהר שמספקים סיפור של מסורת בת מאות שנים</p>
+
+            <div class="card-description">
+              <p>נתחיל את היום עם איסוף מהמלון ונצא לטיול באחד האזורים היפים בפורטוגל, עמק הדורו. לאורך היום נהנה מאתרים מיוחדים באזור ובעיקר מ<span class="hl">נסיעה יפייפיה ב"דרך היין" המפורסמת</span>.</p>
+              <p>המקומות שנבקר:</p>
+              <ol class="desc-list">
+                <li><b>אמרנטה (<bdi>Amarante</bdi>)</b> עיירה מתוקה שבה נעצור לקפה ולהתרשם מהדרך.</li>
+                <li><b>יקב משפחתי מקומי</b> מול נוף עוצר נשימה, עם הדרכה מקומית<sup>*</sup> וטעימה של היינות הייחודיים של המקום.</li>
+                <li><b>פינייאו (<bdi>Pinhão</bdi>)</b> עיירה על גדת הנהר, שם נעצור להפסקת צהריים, ומשם נצא לשייט בנהר הדורו עצמו.</li>
+                <li><b>פסו דה רגואה (<bdi>Peso da Régua</bdi>)</b> בירת העמק, בה נעצור בנקודת הגשרים המפורסמת בדרך חזרה לפורטו.</li>
+                <li><b>תצפית סודית</b> ממנה נוכל ליהנות מהנוף המרהיב של העמק מלמעלה.</li>
+              </ol>
+              <div class="desc-note">
+                <span class="note-label">חשוב לדעת:</span>
+                <ul>
+                  <li>השייט בנהר מותנה במזג האוויר.</li>
+                  <li><sup>*</sup> ההדרכה ביקב מועברת באנגלית מטעם המקום. המדריך שלנו יכול ללוות ולתרגם אם נדרש.</li>
+                  <li>בסיורים היומיים שלנו מוצעת הדרכה ממוקדת באתרים הרלוונטיים, בשילוב זמן להסתובב באופן חופשי ועצמאי בעצירות השונות.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="card-bottom">
+            <div class="card-meta-strip">
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-clock"/></svg><span>משך הסיור: <strong>כ-8 שעות</strong></span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-pin"/></svg><span>איסוף מהמלון</span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-bus"/></svg><span><strong>יום מלא עם רכב צמוד</strong></span></div>
+              <div class="meta-item"><svg class="meta-icon"><use href="#icon-guide"/></svg><span><strong>מדריך דובר עברית</strong></span></div>
+            </div>
+
+            <div class="price-family">
+              <div class="price-family-cap">המחיר עבור הקבוצה שלכם</div>
+              <div class="pf-row"><span class="pf-amt">130€</span> <span class="pf-unit">למבוגר</span></div>
+              <div class="pf-row"><span class="pf-amt">65€</span> <span class="pf-unit">לילד</span></div>
+              <div class="pf-row"><span class="pf-free">ללא עלות</span> <span class="pf-unit">לפעוט</span></div>
+              <div class="pf-total"><span class="pf-total-label">סה"כ לקבוצתכם</span><span class="pf-total-amt">1,170€</span></div>
+            </div>
+
+            <div class="price-coverage">
+              <div class="coverage-block included">
+                <div class="coverage-label">✓ כלול במחיר</div>
+                <ul class="coverage-list">
+                  <li>רכב צמוד לאורך כל היום, לרבות איסוף והחזרה</li>
+                  <li>ביקור ביקב משפחתי וטעימות יין</li>
+                  <li>שייט בנהר הדורו</li>
+                </ul>
+              </div>
+              <div class="coverage-block excluded">
+                <div class="coverage-label">✗ לא כלול</div>
+                <ul class="coverage-list">
+                  <li>ארוחת צהריים</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card-action">
+              <button class="interest-btn" onclick="toggleInterest(this, 'douro')">
+                <span class="check-icon"></span><span class="btn-label">מעניין אותנו</span>
+              </button>
+              <div class="date-wrap">
+                <div class="date-input-wrap">
+                  <div class="date-input-label">📅 באיזה תאריך תרצו לבצע את הסיור?</div>
+                  <div class="date-input-row">
+                    <input class="date-input" type="date" onclick="if(this.showPicker)this.showPicker()">
+                    <div class="date-input-check">✓</div>
+                  </div>
+                  <div class="date-note">בחירת התאריך מעבירה אלינו את הבקשה לבדיקת זמינות, זה אינו אישור סופי.</div>
+                  <div class="date-saved-msg">נרשם. תוכלו להמשיך לסיור הבא או לדלג לטופס למטה.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="tour-photo"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="קבוצה בסיור בפורטו"></div>
+  </section>
+
+  <!-- ===== TERMS ===== -->
+  <section id="terms">
+    <div class="terms">
+      <h3>תנאים</h3>
+      <p class="terms-intro">אנחנו אוהבים לשמור על דברים פשוטים, ברורים ונעימים. כדי שגם אתם וגם אנחנו נדע בדיוק למה לצפות, ריכזנו כאן את תנאי התשלום, הביטולים וההיערכות לסיור. אין כאן אותיות קטנות, רק כמה דברים שחשוב לדעת מראש כדי שהכול יעבור חלק:</p>
+
+      <div class="terms-section">
+        <h4>מדיניות תשלום</h4>
+        <p>בסגירת הסיורים נדרש תשלום מקדמה בגובה 20% מהעלות הכוללת.</p>
+        <ul>
+          <li>מקדמה בגובה 20% תשולם עד 60 ימים לפני מועד הסיור, באמצעות פייפאל או העברה בנקאית.</li>
+          <li>יתרת התשלום, עד 100% מהעלות הכוללת, תשולם עד יום לפני מועד הסיור, באמצעות פייפאל או העברה בנקאית לחשבון הפורטוגלי שלנו.</li>
+          <li>ניתן גם להשלים את יתרת התשלום במזומן במקום, ביום הסיור.</li>
+        </ul>
+      </div>
+
+      <div class="terms-section">
+        <h4>מדיניות ביטולים</h4>
+        <p>אנחנו מבינים שלפעמים תכניות משתנות. במקרה של ביטול יחולו התנאים הבאים:</p>
+        <ul>
+          <li>ביטול עד 30 ימים לפני מועד הסיור: ללא דמי ביטול. ככל ששולמה מקדמה, היא תוחזר.</li>
+          <li>ביטול בין 29 ל-15 ימים לפני מועד הסיור: דמי ביטול בגובה 20% מהעלות הכוללת. במקרה כזה המקדמה לא תוחזר.</li>
+          <li>ביטול החל מ-14 ימים לפני מועד הסיור: דמי ביטול מלאים.</li>
+          <li>במקרה של החמרה משמעותית במצב הביטחוני בישראל: מדיניות הביטולים הרגילה לא תחול, והמקדמה תוחזר גם אם הביטול נעשה בסמוך למועד הסיור.</li>
+        </ul>
+        <div class="note">לתשומת לבכם: העברה בנקאית עשויה להיות כרוכה בעמלות בנק, שאינן נגבות על ידי פורטוגו ואינן בשליטתנו. במקרה של ביטול והחזר תשלום, עמלות אלה לא יוחזרו. גם תשלום או ביטול תשלום באמצעות פייפאל עשויים להיות כרוכים בעמלות שירות של פייפאל. עמלות אלה אינן באחריות פורטוגו.</div>
+      </div>
+
+      <div class="terms-section">
+        <h4>תכנית הסיור</h4>
+        <ul>
+          <li>תכנית הסיור נבנית מראש במטרה לאפשר חוויה נעימה, זורמת ומלאה ככל האפשר.</li>
+          <li>חשוב לקחת בחשבון שהתכנית מבוססת על עמידה בלוחות הזמנים ועל כך שלא נתעכב בכל נקודה מעבר לזמן המתוכנן.</li>
+          <li>כמובן שהסיור הוא שלכם, ואם תרצו להתעכב במקום מסוים, נשמח להתאים את הקצב. יחד עם זאת, ייתכן שעיכוב כזה יבוא על חשבון חלקים אחרים בתכנית.</li>
+          <li>שינויים בתכנית, כמו החלפת ימים, שינוי יעדים או התאמות מיוחדות, יש לתאם מראש. שינויים ברגע האחרון ייבחנו בהתאם לזמינות ולנסיבות, ולא תמיד ניתן יהיה לבצע אותם.</li>
+        </ul>
+      </div>
+
+      <div class="terms-section">
+        <h4>זמינות מדריכים, רכבים ואתרים</h4>
+        <p>הצעה זו אינה מהווה התחייבות לזמינות מדריך, רכב, אתרים או תאריך מסוים עד לקבלת אישור סופי מצד פורטוגו.</p>
+        <p>כל תאריך שתבחרו במסגרת ההצעה ייבדק מולנו, ונחזור אליכם עם אישור סופי בהקדם האפשרי.</p>
+      </div>
+
+      <div class="terms-section">
+        <h4>שינויים במספר המשתתפים</h4>
+        <p>המחירים המופיעים בהצעה זו מבוססים על הרכב המשתתפים שצוין בהצעה (עד כ-160 משתתפים). במקרה של שינוי במספר המשתתפים, המחיר עשוי להתעדכן בהתאם לטבלת התמחור שלנו ולסוג הסיור.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FORM ===== -->
+  <section class="form-wrap" id="form">
+    <h2>מעולה! שנמשיך לתיאום?</h2>
+    <p class="lead">אלו הסיורים שסימנתם. אפשר להוסיף, להסיר או לעדכן תאריכים כאן למטה. כשתסיימו, שלחו לנו את הבחירה ונחזור אליכם לבדיקת זמינות ולתיאום סופי.</p>
+
+    <!-- Dynamic summary -->
+    <div class="selected-summary" id="selected-summary">
+      <div class="summary-header">
+        <span>הסיורים שעניינו אתכם</span>
+        <span class="summary-count" id="summary-count" style="display:none">0</span>
+      </div>
+      <div class="summary-empty" id="summary-empty">
+        עדיין לא סימנתם סיורים. אפשר להוסיף אותם כאן למטה, או לגלול חזרה ולסמן ✓ על הסיורים שמעניינים אתכם.
+      </div>
+      <div class="summary-list" id="summary-list"></div>
+      <div class="summary-add" id="summary-add" style="display:none">
+        <div class="summary-add-label">להוסיף עוד סיור:</div>
+        <div class="summary-add-chips" id="summary-add-chips"></div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-label">רגע לפני שאתם שולחים, יש משהו חשוב שנדע עליכם?</div>
+      <textarea class="form-textarea" placeholder="חגיגות גדולות, קשיי הליכה, העדפות באוכל, בקשות מיוחדות..."></textarea>
+    </div>
+
+    <button class="submit-btn" id="submit-btn" onclick="submitQuote()">שלחו לנו את הבחירות שלכם</button>
+    <div class="submit-success" id="submit-success" style="display:none">
+      <div class="submit-success-title">הבחירות שלכם בדרך אלינו 😊</div>
+      <p>אנחנו נבדוק זמינות מול המדריכים, הרכבים והאתרים ונחזור אליכם בהקדם עם אישור סופי ותיאום.</p>
+      <p>אובריגדו!</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  פורטוגו · סיורים בעברית בפורטוגל · <a href="https://www.portugo.co.il">portugo.co.il</a>
+</footer>
+
+<script>
+  // give each tour card an id matching its data-tour, so legend chips can jump to it
+  document.querySelectorAll('.card[data-tour]').forEach(function(c){
+    if (!c.id) c.id = 't-' + c.getAttribute('data-tour');
+  });
+
+  // today's date (ISO) so the calendar can't pick past dates
+  const TODAY_ISO = new Date().toISOString().slice(0, 10);
+
+  // ISO (yyyy-mm-dd) -> Israeli display (dd/mm/yyyy)
+  function isoToHe(iso) {
+    if (!iso) return '';
+    const p = iso.split('-');
+    return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : iso;
+  }
+
+  // The native date field shows the browser-locale format (often mm/dd/yyyy).
+  // We lay the real (transparent) date input over a "face" we draw ourselves,
+  // always in dd/mm/yyyy, so the native calendar still opens but its text never shows.
+  function paintCardDate(input) {
+    const he = isoToHe(input.value);
+    const filled = !!he;
+    const row = input.closest('.date-input-row');
+    if (!row) return;
+    const disp = row.querySelector('.date-display');
+    const face = row.querySelector('.date-face');
+    if (disp) { disp.textContent = he || 'בחרו תאריך'; disp.classList.toggle('empty', !filled); }
+    if (face) face.classList.toggle('filled', filled);
+  }
+
+  document.querySelectorAll('.date-input').forEach(function(input) {
+    input.min = TODAY_ISO;
+    // build the visible face (date text + calendar icon) after the real input
+    const face = document.createElement('div');
+    face.className = 'date-face';
+    face.innerHTML = '<span class="date-display empty">בחרו תאריך</span><span class="date-cal-icon">📅</span>';
+    input.parentNode.appendChild(face);
+    // feedback + summary sync on every change
+    const onChange = () => {
+      paintCardDate(input);
+      const wrap = input.closest('.date-input-wrap');
+      const msg = wrap ? wrap.querySelector('.date-saved-msg') : null;
+      if (msg) msg.classList.toggle('show', input.value.trim().length > 0);
+      updateSummary();
+    };
+    input.addEventListener('input', onChange);
+    input.addEventListener('change', onChange);
+  });
+
+  function toggleInterest(btn, tourId) {
+    const card = btn.closest('.opt-pick, .card, .combo-card');
+    if (!card) return;
+    const nowSelected = !card.classList.contains('selected');
+    setCardState(tourId, nowSelected);
+    updateSummary();
+  }
+
+  function setCardState(tourId, selected) {
+    const card = document.querySelector(`[data-tour="${tourId}"]`);
+    if (!card) return;
+    card.classList.toggle('selected', selected);
+    const btn = card.querySelector('.interest-btn');
+    if (btn) {
+      btn.classList.toggle('selected', selected);
+      const label = btn.querySelector('.btn-label');
+      if (label) {
+        const off = btn.getAttribute('data-off');
+        const on = btn.getAttribute('data-on');
+        if (off || on) label.textContent = selected ? (on || 'נבחר ✓') : (off || 'מעניין אותנו');
+        else label.textContent = selected ? 'נבחר ✓' : 'מעניין אותנו';
+      }
+    }
+  }
+
+  function removeTour(tourId) {
+    setCardState(tourId, false);
+    updateSummary();
+  }
+
+  function submitQuote() {
+    const btn = document.getElementById('submit-btn');
+    const ok = document.getElementById('submit-success');
+    if (btn) btn.style.display = 'none';
+    if (ok) { ok.style.display = 'block'; ok.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  }
+
+  function toggleShuttle(cb) {
+    const box = cb.closest('.shuttle-opt');
+    if (!box) return;
+    const count = box.querySelector('.shuttle-count');
+    if (count) count.style.display = cb.checked ? 'flex' : 'none';
+    updateSummary();
+  }
+
+  function updateSummary() {
+    const selectedCards = document.querySelectorAll('.card.selected:not(.no-select), .combo-card.selected:not(.no-select), .opt-pick.selected');
+    const allCards = document.querySelectorAll('.card[data-tour]:not(.no-select), .combo-card[data-tour]:not(.no-select), .opt-pick[data-tour]');
+    const list = document.getElementById('summary-list');
+    const empty = document.getElementById('summary-empty');
+    const count = document.getElementById('summary-count');
+    const addWrap = document.getElementById('summary-add');
+    const addChips = document.getElementById('summary-add-chips');
+
+    // selected list
+    if (selectedCards.length === 0) {
+      empty.style.display = 'block';
+      list.innerHTML = '';
+      count.style.display = 'none';
+    } else {
+      empty.style.display = 'none';
+      count.style.display = 'inline-block';
+      count.textContent = selectedCards.length;
+      list.innerHTML = '';
+      selectedCards.forEach(card => {
+        const tourId = card.dataset.tour;
+        const name = card.dataset.tourName || tourId;
+        const dateInput = card.querySelector('.date-input');
+        const dateVal = dateInput ? dateInput.value.trim() : '';
+
+        const heVal = isoToHe(dateVal);
+        let extra = '';
+        const shuttleCb = card.querySelector('.shuttle-checkbox');
+        if (shuttleCb && shuttleCb.checked) {
+          const numEl = card.querySelector('.shuttle-num');
+          const n = numEl && numEl.value.trim() ? numEl.value.trim() : '';
+          extra = '<span class="summary-item-extra">+ שאטל בארמון הפנה' + (n ? ' (עבור ' + n + ' אנשים)' : '') + '</span>';
+        }
+        const item = document.createElement('div');
+        item.className = 'summary-item';
+        item.innerHTML = `
+          <div class="summary-item-name">${name}${extra}</div>
+          <span class="summary-date-field">
+            <input class="summary-item-date-input" type="date" value="${dateVal.replace(/"/g, '&quot;')}" min="${TODAY_ISO}" title="תאריך מבוקש (אופציונלי)" onclick="if(this.showPicker)this.showPicker()" onchange="summaryDateChanged('${tourId}', this.value)">
+            <span class="date-face"><span class="date-display ${heVal ? '' : 'empty'}">${heVal || 'בחרו תאריך'}</span><span class="date-cal-icon">📅</span></span>
+          </span>
+          <button class="summary-item-remove" onclick="removeTour('${tourId}')" title="הסר מהבחירה">✕</button>
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    // add-more chips: only tours that are part of THIS proposal (cards the
+    // route handler hid = tours not in the proposal, so they never become chips),
+    // grouped by city.
+    // A card counts as part of the proposal only if it is actually rendered.
+    // getClientRects() returns 0 when the card OR any ancestor is display:none,
+    // so opt-pick variants inside a hidden combo card don't leak in as chips.
+    const isVisibleCard = (c) => c.getClientRects().length > 0;
+    addChips.innerHTML = '';
+    let addable = 0;
+    const cityGroups = [
+      { sel: '#lisbon', label: 'סביבת ליסבון' },
+      { sel: '#porto', label: 'סביבת פורטו' }
+    ];
+    cityGroups.forEach(g => {
+      const chips = [];
+      allCards.forEach(card => {
+        if (card.classList.contains('selected')) return;
+        if (!isVisibleCard(card)) return;
+        if (!card.closest(g.sel)) return;
+        const tourId = card.dataset.tour;
+        const name = card.dataset.tourName || tourId;
+        const chip = document.createElement('button');
+        chip.className = 'summary-add-chip';
+        chip.innerHTML = `<span class="plus">+</span>${name}`;
+        chip.onclick = () => { setCardState(tourId, true); updateSummary(); };
+        chips.push(chip);
+        addable++;
+      });
+      if (chips.length) {
+        const grp = document.createElement('div');
+        grp.className = 'add-city-group';
+        const lab = document.createElement('div');
+        lab.className = 'add-city-label';
+        lab.textContent = g.label;
+        const wrap = document.createElement('div');
+        wrap.className = 'add-city-chips';
+        chips.forEach(c => wrap.appendChild(c));
+        grp.appendChild(lab);
+        grp.appendChild(wrap);
+        addChips.appendChild(grp);
+      }
+    });
+    addWrap.style.display = addable > 0 ? 'block' : 'none';
+  }
+
+  // A date picked in the summary writes back to the tour card, then we rebuild
+  // the summary so its overlay shows the new Israeli-format date.
+  function summaryDateChanged(tourId, val) {
+    const card = document.querySelector(`[data-tour="${tourId}"]`);
+    if (card) {
+      const input = card.querySelector('.date-input');
+      if (input) {
+        input.value = val;
+        const filled = val.trim().length > 0;
+        input.classList.toggle('filled', filled);
+        const wrap = input.closest('.date-input-wrap');
+        const msg = wrap ? wrap.querySelector('.date-saved-msg') : null;
+        if (msg) msg.classList.toggle('show', filled);
+        paintCardDate(input);
+      }
+    }
+    updateSummary();
+  }
+
+  // Initial render so the "add a tour" chips appear even before any selection
+  updateSummary();
+
+  // Gentle reveal on scroll (respects reduced-motion)
+  (function () {
+    const els = document.querySelectorAll('.card, .combo-card');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return;
+    els.forEach(el => el.classList.add('reveal'));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(el => io.observe(el));
+  })();
+</script>
+
+
+<script>
+(function(){
+  var shown = ["classic-lisbon","belem","culinary","sintra"];
+  var priceByTour = {"classic-lisbon":"<div class=\"price-range tiers4\"><div class=\"price-range-col\">\n                <div class=\"price-range-head\"><b><bdi>15</bdi> עד <bdi>35</bdi></b> נרשמים</div>\n                <div class=\"pf-row\"><span class=\"pf-amt\">25€</span> <span class=\"pf-unit\">לאדם</span></div>\n              </div>\n<div class=\"price-range-col\">\n                <div class=\"price-range-head\"><b><bdi>36</bdi> עד <bdi>55</bdi></b> נרשמים</div>\n                <div class=\"pf-row\"><span class=\"pf-amt\">20€</span> <span class=\"pf-unit\">לאדם</span></div>\n              </div>\n<div class=\"price-range-col\">\n                <div class=\"price-range-head\"><b><bdi>56</bdi> עד <bdi>75</bdi></b> נרשמים</div>\n                <div class=\"pf-row\"><span class=\"pf-amt\">18€</span> <span class=\"pf-unit\">לאדם</span></div>\n              </div>\n<div class=\"price-range-col\">\n                <div class=\"price-range-head\"><b><bdi>76</bdi> עד <bdi>95</bdi></b> נרשמים</div>\n                <div class=\"pf-row\"><span class=\"pf-amt\">15€</span> <span class=\"pf-unit\">לאדם</span></div>\n              </div></div>","belem":"<div class=\"price-range tiers4\"><div class=\"price-range-col\">\n                <div class=\"price-range-head\"><b><bdi>15</bdi> עד <bdi>35</bdi></b> נרשמים</div>\n                <div class=\"pf-row\"><span class=\"pf-amt\">20€</span> <span class=\"pf-unit\">לאדם</span></div>\n              </div>\n<div class=\"price-range-col\">\n                <div class=\"price-range-head\"><b><bdi>36</bdi> עד <bdi>55</bdi></b> נרשמים</div>\n                <div class=\"pf-row\"><span class=\"pf-amt\">18€</span> <span class=\"pf-unit\">לאדם</span></div>\n              </div>\n<div class=\"price-range-col\">\n                <div class=\"price-range-head\"><b><bdi>56</bdi> עד <bdi>75</bdi></b> נרשמים</div>\n                <div class=\"pf-row\"><span class=\"pf-amt\">16€</span> <span class=\"pf-unit\">לאדם</span></div>\n              </div>\n<div class=\"price-range-col\">\n                <div class=\"price-range-head\"><b><bdi>76</bdi> עד <bdi>95</bdi></b> נרשמים</div>\n                <div class=\"pf-row\"><span class=\"pf-amt\">15€</span> <span class=\"pf-unit\">לאדם</span></div>\n              </div></div>","culinary":"<div class=\"price-range tiers4\"><div class=\"price-range-col\">\n                <div class=\"price-range-head\"><b><bdi>15</bdi> עד <bdi>35</bdi></b> נרשמים</div>\n                <div class=\"pf-row\"><span class=\"pf-amt\">65€</span> <span class=\"pf-unit\">לאדם</span></div>\n              </div>\n<div class=\"price-range-col\">\n                <div class=\"price-range-head\"><b><bdi>36</bdi> עד <bdi>55</bdi></b> נרשמים</div>\n                <div class=\"pf-row\"><span class=\"pf-amt\">60€</span> <span class=\"pf-unit\">לאדם</span></div>\n              </div>\n<div class=\"price-range-col\">\n                <div class=\"price-range-head\"><b><bdi>56</bdi> עד <bdi>75</bdi></b> נרשמים</div>\n                <div class=\"pf-row\"><span class=\"pf-amt\">55€</span> <span class=\"pf-unit\">לאדם</span></div>\n              </div>\n<div class=\"price-range-col\">\n                <div class=\"price-range-head\"><b><bdi>76</bdi> עד <bdi>95</bdi></b> נרשמים</div>\n                <div class=\"pf-row\"><span class=\"pf-amt\">50€</span> <span class=\"pf-unit\">לאדם</span></div>\n              </div></div>","sintra":"<div class=\"price-range tiers4\"><div class=\"price-range-col\">\n                <div class=\"price-range-head\"><b><bdi>15</bdi> עד <bdi>34</bdi></b> נרשמים</div>\n                <div class=\"pf-row\"><span class=\"pf-amt\">95€</span> <span class=\"pf-unit\">לאדם</span></div>\n              </div>\n<div class=\"price-range-col\">\n                <div class=\"price-range-head\"><b><bdi>35</bdi> עד <bdi>55</bdi></b> נרשמים</div>\n                <div class=\"pf-row\"><span class=\"pf-amt\">90€</span> <span class=\"pf-unit\">לאדם</span></div>\n              </div>\n<div class=\"price-range-col\">\n                <div class=\"price-range-head\"><b><bdi>56</bdi> עד <bdi>75</bdi></b> נרשמים</div>\n                <div class=\"pf-row\"><span class=\"pf-amt\">85€</span> <span class=\"pf-unit\">לאדם</span></div>\n              </div>\n<div class=\"price-range-col\">\n                <div class=\"price-range-head\"><b><bdi>76</bdi> עד <bdi>95</bdi></b> נרשמים</div>\n                <div class=\"pf-row\"><span class=\"pf-amt\">80€</span> <span class=\"pf-unit\">לאדם</span></div>\n              </div></div>"};
+  // 1) רק ארבעת הסיורים שבהצעה
+  document.querySelectorAll('.card, .combo-card').forEach(function(c){
+    if (shown.indexOf(c.getAttribute('data-tour')) === -1) c.style.display = 'none';
+  });
+  // 2) בלוק המחיר
+  shown.forEach(function(dt){
+    var card = document.querySelector('.card[data-tour="' + dt + '"]'); if (!card) return;
+    var el = card.querySelector('.price-range') || card.querySelector('.price-family'); if (!el) return;
+    var cap = el.previousElementSibling;
+    if (cap && cap.classList.contains('price-family-cap')) cap.parentNode.removeChild(cap);
+    var oldCap = el.querySelector('.price-family-cap'); if (oldCap) oldCap.remove();
+    var w = document.createElement('div'); w.innerHTML = priceByTour[dt];
+    var node = w.firstElementChild; el.parentNode.replaceChild(node, el);
+    var nc = document.createElement('div'); nc.className = 'price-family-cap';
+    nc.textContent = 'המחיר לאדם לפי מספר הנרשמים לסיור';
+    node.parentNode.insertBefore(nc, node);
+  });
+  // 3) קלאסי ובלם רגליים, בלי רכב צמוד (כמו במערכת)
+  ['classic-lisbon','belem'].forEach(function(dt){
+    var card = document.querySelector('.card[data-tour="' + dt + '"]'); if (!card) return;
+    var carIcon = card.querySelector('.card-meta-strip use[href="#icon-bus"]');
+    if (carIcon){ carIcon.setAttribute('href','#icon-walking'); var mi = carIcon.closest('.meta-item'); var s = mi && mi.querySelector('strong'); if (s) s.textContent = 'סיור רגלי'; }
+    card.querySelectorAll('.desc-note li, .coverage-list li').forEach(function(li){ if (/רכב/.test(li.textContent)) li.style.display = 'none'; });
+    card.querySelectorAll('.desc-note, .coverage-block').forEach(function(b){ var any=false; b.querySelectorAll('li').forEach(function(li){ if(li.style.display!=='none') any=true; }); if(!any) b.style.display='none'; });
+    card.querySelectorAll('.price-coverage').forEach(function(pc){ var any=false; pc.querySelectorAll('.coverage-block').forEach(function(b){ if(b.style.display!=='none') any=true; }); if(!any) pc.style.display='none'; });
+  });
+  // 4) אין בחירת סיורים ושליחה בהצעה הזו: מסתירים כפתורי "מעניין אותנו" ואת הטופס
+  document.querySelectorAll('.card-action, .combo-single-action').forEach(function(a){ a.style.display = 'none'; });
+  var form = document.getElementById('form'); if (form) form.style.display = 'none';
+  // 5) אזורים ריקים, מקרא קבוע, תמונות של פורטו
+  function vis(scope){ return Array.prototype.some.call(scope.querySelectorAll('.card, .combo-card'), function(c){ return c.style.display !== 'none'; }); }
+  document.querySelectorAll('.combos-block').forEach(function(b){ if(!vis(b)){ b.style.display='none'; var p=b.previousElementSibling; if(p && p.classList.contains('combos-divider')) p.style.display='none'; } });
+  document.querySelectorAll('.subsection, .city-frame').forEach(function(s){ if(!vis(s)) s.style.display='none'; });
+  document.querySelectorAll('.sub-legend').forEach(function(el){ el.style.display='none'; });
+  document.querySelectorAll('.tour-photo').forEach(function(p){ var img=p.querySelector('img'); if (img && /moment-porto/.test(img.getAttribute('src')||'')) p.style.display='none'; });
+  // 6) תוכן עניינים
+  var list = document.querySelector('.toc-list');
+  if (list) list.innerHTML =
+    '<li><a href="#lisbon"><span class="toc-num">1</span><span class="toc-text"><span class="toc-title">סיורים בסביבת ליסבון</span><span class="toc-sub"><b>סיורים רגליים בעיר:</b> ליסבון הקלאסית · סיור באזור בלם · סיור קולינרי בליסבון<br><b>טיולי יום מחוץ לעיר:</b> סינטרה והסביבה</span></span><span class="toc-arrow" aria-hidden="true">←</span></a></li>' +
+    '<li><a href="#terms"><span class="toc-num">2</span><span class="toc-text"><span class="toc-title">תנאים</span></span><span class="toc-arrow" aria-hidden="true">←</span></a></li>';
+})();
+</script>
+</body>
+</html>
